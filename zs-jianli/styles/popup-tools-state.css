@@ -1,0 +1,60 @@
+.step-list {
+  list-style: none;
+}
+
+.step-list li {
+  position: relative;
+  padding: 0 0 11px 25px;
+}
+
+.step-list li::before {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--pending);
+  content: "";
+}
+
+.step-list li.done::before {
+  background: var(--success);
+}
+
+.step-list li.active::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--brand-blue-tint);
+}
+
+.step-list li.failed::before {
+  background: var(--danger);
+}
+
+.step-list li.manual::before {
+  background: var(--warning);
+}
+
+.step-list strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.runtime-item.running,
+.mini-tool [data-status="running"] {
+  border-color: var(--line-blue);
+  background: var(--brand-blue-soft);
+}
+
+.runtime-item.succeeded,
+.mini-tool [data-status="succeeded"] {
+  border-color: var(--success-line);
+  background: var(--success-soft);
+}
+
+.runtime-item.failed,
+.mini-tool [data-status="failed"] {
+  border-color: var(--danger-line);
+  background: var(--danger-soft);
+}

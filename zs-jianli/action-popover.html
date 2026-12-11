@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="popover-root">
+<head>
+  <meta charset="UTF-8">
+  <title>UP 求职助手</title>
+  <!-- 复用面板自身的组件样式，而不是在浮窗里重画一套：简历卡片、任务指示条、积分胶囊、
+       主按钮都直接用面板的类名，视觉一致由构造保证，不靠人肉对齐色值和圆角。
+       这两个文件里没有 body/html 级规则，全部按类名作用域，套在弹窗上是安全的。 -->
+  <link rel="stylesheet" href="styles/popup-theme.css">
+  <link rel="stylesheet" href="styles/popup-theme-controls.css">
+  <link rel="stylesheet" href="styles/popup-agent.css">
+  <link rel="stylesheet" href="styles/popup-header.css">
+  <link rel="stylesheet" href="styles/action-popover.css">
+</head>
+<body class="popover-body">
+  <div class="popover">
+    <header class="popover-head">
+      <img class="popover-brand" data-theme-logo src="icons/up-job-wordmark-dark.svg" alt="UP 求职">
+      <button class="header-credit-pill" id="popover-credit" type="button" title="账户与积分" hidden>— 积分</button>
+    </header>
+
+    <!-- 未收录站点的助手入口：仅当前 tab 为 http(s) 且注册表未命中时由脚本显示；进入后是 Agent 页面，静默扫描发现表单才进表单相态。 -->
+    <button class="secondary-button popover-generic-apply" id="popover-generic-apply" type="button" hidden>在此页打开助手</button>
+
+    <button class="popover-theme-trigger" type="button" data-theme-cycle>
+      <span>主题</span><strong data-theme-mode-label>跟随系统</strong>
+    </button>
+
+    <nav class="popover-sites" id="popover-sites" aria-label="招聘网站"></nav>
+
+    <div class="panel-status-row popover-status-row" id="popover-status-row" hidden>
+      <button class="panel-task-chip" id="popover-task" type="button">
+        <span class="panel-task-spin" aria-hidden="true"></span>
+        <span class="panel-task-copy"><strong id="popover-task-label">自动筛选中</strong><small id="popover-task-detail">读取任务进度</small></span>
+        <span class="panel-task-go" aria-hidden="true">查看 ›</span>
+      </button>
+    </div>
+
+    <section class="popover-resumes" id="popover-resumes" aria-labelledby="popover-resumes-title" hidden>
+      <p class="popover-section-title" id="popover-resumes-title">最近简历</p>
+      <div class="resume-list" id="popover-resume-list"></div>
+      <button class="popover-all-resumes" id="popover-all-resumes" type="button" hidden>查看全部简历 ›</button>
+    </section>
+
+    <p class="popover-signin-copy" id="popover-signin-copy" hidden>登录后可以看到你的简历和积分</p>
+
+    <button class="primary-button popover-main" id="popover-open-upcv" type="button">打开 UP 求职</button>
+  </div>
+  <script type="module" src="action-popover.js"></script>
+</body>
+</html>

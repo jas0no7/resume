@@ -1,0 +1,63 @@
+/* 网申助手（ATS 申请表场景 = 对话视图）在对话上方的固定 DOM：引导卡片与首次说明卡。
+   页面状态条已下线（任务 J：信息与开场白重复），经典「填写校招表」一键卡片与开场白本地消息也已下线（任务 L）；
+   流程结果 / 确认卡走对话流的本地消息（popup-agent.css），快捷按钮行在输入框上方（popup-agent-composer.css），
+   快捷消息胶囊在对话区空态（popup-agent-chat.css，任务 M）。 */
+
+/* 引导卡片（任务 L 建、任务 M 加重）：只在申请表相态显示的一句静态说明，不带按钮。
+   深底上要明显「重」起来：半透明品牌蓝底 + 左侧 3px 品牌色竖条 + 上传图标，正文 14px / 行高 1.6 / 内边距 14–16px，
+   与对话气泡（描边 + 12.5px）拉开层级。 */
+.ats-assistant-guide {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-inner);
+  background: var(--brand-blue-soft);
+}
+
+.ats-assistant-guide-icon {
+  display: grid;
+  width: 20px;
+  height: 22px;
+  place-items: center;
+  color: var(--brand-blue);
+}
+
+.ats-assistant-guide-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ats-assistant-guide p {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 首次说明卡：一段克制的说明 + 「知道了」；确认后本地记忆，不再出现。 */
+.ats-assistant-notice {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-blue);
+  border-radius: var(--radius-inner);
+  background: var(--brand-blue-tint);
+}
+
+.ats-assistant-notice p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.ats-assistant-notice .secondary-button {
+  justify-self: end;
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 11.5px;
+}

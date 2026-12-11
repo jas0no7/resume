@@ -1,0 +1,127 @@
+.agent-tool-block {
+  display: grid;
+  max-width: 100%;
+  gap: 8px;
+}
+
+.tool-call-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 760;
+}
+
+.tool-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.tool-call-success .tool-status-dot {
+  background: var(--success);
+}
+
+.tool-call-error .tool-status-dot {
+  background: var(--danger);
+}
+
+.tool-call-running .tool-status-dot {
+  animation: up-agent-pulse 1s ease-in-out infinite;
+}
+
+@keyframes up-agent-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+.tool-name {
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.tool-status-text {
+  color: var(--text-muted);
+}
+
+.agent-result-card-list {
+  display: grid;
+  max-width: 100%;
+  gap: 7px;
+}
+
+.agent-result-card {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 12px;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  max-width: 100%;
+}
+
+.result-card-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue);
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.result-card-copy {
+  min-width: 0;
+}
+
+.result-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.result-card-title,
+.result-card-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result-card-title {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.result-card-kind {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--brand-blue-tint);
+  color: var(--brand-blue);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.result-card-meta {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.result-card-arrow {
+  color: var(--text-faint);
+  font-size: 18px;
+}

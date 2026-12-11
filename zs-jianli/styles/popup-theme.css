@@ -1,0 +1,267 @@
+/* 插件主题 token 契约：默认沿用夜航深色主题，运行时由 data-theme 切换浅色 / 深色。
+   变量名沿用既有语义名，使各特性 CSS 里的 var(--*) 无需按主题逐个改写。
+   新增色值统一在本文件按语义定义 token，不要在特性 CSS 里硬编码。 */
+:root {
+  /* 品牌：--brand-primary 是不随明暗变化的品牌蓝，仅用于填充；深色底上的“蓝色文字”一律用 --accent-soft */
+  --brand-primary: #1E4AFF;
+  --brand-primary-hover: #1536CC; /* 蓝实心按钮 hover，与 upcv 网页端 --up-action-hover 同值 */
+  --brand-blue: #9DB6FF;
+  --brand-blue-hover: #C3CDE8;
+  --brand-blue-soft: rgba(91, 133, 255, 0.16);
+  --brand-blue-tint: rgba(91, 133, 255, 0.1);
+  --brand-gradient: linear-gradient(135deg, #2E63FF 0%, #1E4AFF 100%);
+  --accent: #5B85FF;
+  --accent-soft: #9DB6FF;
+
+  /* 底色与面壳 */
+  --ink-base: #0C142E;
+  --ink-raised: #101B3E;
+  --panel-bg: linear-gradient(180deg, #101B3E 0%, #0C142E 100%);
+  --bg-base: #0C142E;
+  --bg-soft: rgba(255, 255, 255, 0.04);
+  --bg-panel: rgba(255, 255, 255, 0.05);
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-raised: rgba(255, 255, 255, 0.08);
+  --surface-inset: rgba(12, 20, 46, 0.6);
+  --overlay-backdrop: rgba(6, 11, 28, 0.6);
+
+  /* 文字四级 */
+  --text-primary: #E8EDFB;
+  --text-secondary: #C3CDE8;
+  --text-muted: #9AA7CE;
+  --text-faint: #7C89AE;
+  --text-on-brand: #FFFFFF;
+
+  /* 语义色：深色底下正文用亮色调，底纹用低透明度同色 */
+  --success: #4ADE94;
+  --success-soft: rgba(22, 184, 106, 0.12);
+  --success-line: rgba(22, 184, 106, 0.2);
+  --warning: #FBBF54;
+  --warning-soft: rgba(245, 158, 11, 0.12);
+  --warning-line: rgba(245, 158, 11, 0.2);
+  --danger: #FB7185;
+  --danger-soft: rgba(244, 63, 94, 0.12);
+  --danger-line: rgba(244, 63, 94, 0.24);
+  --pending: #7C89AE;
+
+  /* 描边三级：hair 用于分隔线，soft 用于卡片，blue 用于可交互控件 */
+  --line-hair: rgba(120, 150, 255, 0.1);
+  --line-soft: rgba(140, 165, 255, 0.14);
+  --line-blue: rgba(120, 150, 255, 0.24);
+  --line-strong: rgba(91, 133, 255, 0.35);
+
+  --radius-panel: 18px;
+  --radius-card: 14px;
+  --radius-inner: 10px;
+  --radius-pill: 999px;
+
+  /* 深色底上阴影几乎不可见，改用描边承担层级；仅按钮和悬浮层保留投影 */
+  --shadow-card: none;
+  --shadow-card-strong: 0 12px 28px rgba(6, 11, 28, 0.45);
+  --shadow-button: 0 8px 18px rgba(30, 74, 255, 0.35);
+  --shadow-input: 0 10px 26px rgba(6, 11, 28, 0.4);
+  --shadow-panel: 0 24px 60px rgba(8, 14, 36, 0.35);
+  --shadow-drawer: 0 18px 42px rgba(6, 11, 28, 0.55);
+  --control-thumb: #FFFFFF;
+  --scrollbar-thumb: rgba(120, 150, 255, 0.22);
+  --skeleton-shimmer: rgba(255, 255, 255, 0.12);
+  --agent-footer-fade: linear-gradient(180deg, rgba(12, 20, 46, 0), var(--ink-base) 40%);
+  --ui-icon-filter: brightness(1.6) saturate(0.85);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --brand-primary: #1E4AFF;
+  --brand-primary-hover: #1536CC;
+  --brand-blue: #165DFF;
+  --brand-blue-hover: #0D47C7;
+  --brand-blue-soft: rgba(30, 74, 255, 0.1);
+  --brand-blue-tint: rgba(30, 74, 255, 0.06);
+  --brand-gradient: linear-gradient(135deg, #2E63FF 0%, #1E4AFF 100%);
+  --accent: #2E63FF;
+  --accent-soft: #2559D7;
+
+  --ink-base: #F4F7FC;
+  --ink-raised: #FFFFFF;
+  --panel-bg: linear-gradient(180deg, #FFFFFF 0%, #F4F7FC 100%);
+  --bg-base: #F4F7FC;
+  --bg-soft: rgba(15, 35, 75, 0.035);
+  --bg-panel: rgba(255, 255, 255, 0.86);
+  --surface: #FFFFFF;
+  --surface-raised: #F8FAFF;
+  --surface-inset: #EEF3FC;
+  --overlay-backdrop: rgba(15, 35, 75, 0.24);
+
+  --text-primary: #152044;
+  --text-secondary: #425071;
+  --text-muted: #5B6782;
+  --text-faint: #606C86;
+  --text-on-brand: #FFFFFF;
+
+  --success: #0D724A;
+  --success-soft: rgba(20, 138, 88, 0.1);
+  --success-line: rgba(20, 138, 88, 0.22);
+  --warning: #A76500;
+  --warning-soft: rgba(245, 158, 11, 0.12);
+  --warning-line: rgba(180, 113, 10, 0.24);
+  --danger: #C33B51;
+  --danger-soft: rgba(195, 59, 81, 0.1);
+  --danger-line: rgba(195, 59, 81, 0.22);
+  --pending: #78839D;
+
+  --line-hair: rgba(48, 72, 125, 0.1);
+  --line-soft: rgba(48, 72, 125, 0.16);
+  --line-blue: rgba(30, 74, 255, 0.24);
+  --line-strong: rgba(30, 74, 255, 0.42);
+
+  --shadow-card: 0 1px 2px rgba(15, 35, 75, 0.04), 0 8px 22px rgba(15, 35, 75, 0.07);
+  --shadow-card-strong: 0 14px 34px rgba(15, 35, 75, 0.16);
+  --shadow-button: 0 8px 18px rgba(30, 74, 255, 0.2);
+  --shadow-input: 0 8px 22px rgba(15, 35, 75, 0.08);
+  --shadow-panel: 0 24px 60px rgba(15, 35, 75, 0.16);
+  --shadow-drawer: 0 18px 42px rgba(15, 35, 75, 0.18);
+  --control-thumb: #FFFFFF;
+  --scrollbar-thumb: rgba(48, 72, 125, 0.22);
+  --skeleton-shimmer: rgba(30, 74, 255, 0.08);
+  --agent-footer-fade: linear-gradient(180deg, rgba(244, 247, 252, 0), var(--ink-base) 40%);
+  --ui-icon-filter: none;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+/* <dialog> 的 UA 样式会把 color 重置成 CanvasText（浅色系统下就是黑色），**切断从 body 的继承**。
+   面板是深色的，任何没有显式写 color 的 dialog 子元素都会变成黑字压在深蓝底上——
+   「筛选条件设置」标题就这么消失过。在根上补一条，七个 dialog 一起管住，
+   不要退回到"哪个标题看不见就给哪个加 color"。 */
+dialog {
+  color: var(--text-primary);
+}
+
+body {
+  width: 100vw;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--panel-bg);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+li,
+span,
+strong,
+small {
+  overflow-wrap: anywhere;
+}
+
+button {
+  border: 0;
+  font: inherit;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--scrollbar-thumb);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* icons/ui-*.svg 的描边是浅色时期的 #165DFF，深色底上偏暗；特性 CSS 可覆盖需要反白的图标。 */
+img[src*="icons/ui-"] {
+  filter: var(--ui-icon-filter);
+}
+
+.logo {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  box-shadow: var(--shadow-button);
+}
+
+.primary-button,
+.secondary-button,
+.text-button,
+.credit-button,
+.ghost-button {
+  min-height: 36px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.primary-button {
+  padding: 0 15px;
+  border: 0;
+  background: var(--brand-gradient);
+  color: var(--text-on-brand);
+  box-shadow: var(--shadow-button);
+}
+
+.secondary-button {
+  padding: 0 14px;
+  border: 1px solid var(--line-blue);
+  background: var(--brand-blue-tint);
+  color: var(--accent-soft);
+}
+
+.text-button,
+.credit-button {
+  padding: 0 12px;
+  border: 0;
+  background: var(--brand-blue-soft);
+  color: var(--accent-soft);
+}
+
+.ghost-button {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line-blue);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.ghost-button:hover,
+.secondary-button:hover {
+  border-color: var(--line-strong);
+  color: var(--text-primary);
+}

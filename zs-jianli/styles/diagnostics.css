@@ -1,0 +1,9 @@
+body { margin: 0; background: var(--ink-base); color: var(--text-primary); font: 13px/1.6 system-ui, sans-serif; }
+main { max-width: 680px; margin: 32px auto; padding: 0 20px; }
+h1 { font-size: 20px; font-weight: 600; }
+h2 { font-size: 15px; font-weight: 600; }
+p { color: var(--text-secondary); overflow-wrap: anywhere; }
+section { border-top: 1px solid var(--line-soft); padding: 12px 0 20px; }
+button { border: 1px solid var(--line-soft); border-radius: 8px; padding: 8px 12px; background: var(--ink-raised); color: var(--brand-blue); cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+button:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; }

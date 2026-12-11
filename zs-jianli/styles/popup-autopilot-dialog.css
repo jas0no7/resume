@@ -1,0 +1,232 @@
+.autopilot-delivery-dialog {
+  position: fixed;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: min(90vh, 880px);
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--ink-raised);
+  box-shadow: var(--shadow-card-strong);
+  margin: 0;
+  padding: 0;
+}
+
+.autopilot-delivery-dialog::backdrop {
+  background: var(--overlay-backdrop);
+}
+
+.autopilot-delivery-dialog form {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+  box-sizing: border-box;
+  max-height: min(90vh, 880px);
+  overflow: hidden;
+  padding: 16px 18px 14px;
+}
+
+.autopilot-delivery-dialog header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.autopilot-delivery-greeting-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.autopilot-delivery-greeting-head .ghost-button {
+  color: var(--brand-blue);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.autopilot-delivery-dialog h2 {
+  margin: 0 0 6px;
+  color: var(--text-primary);
+  font-size: 18px;
+}
+
+.autopilot-delivery-dialog header p {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.autopilot-dialog-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 22px;
+}
+
+.autopilot-delivery-summary {
+  display: grid;
+  margin: 12px 0 8px;
+}
+
+.autopilot-delivery-summary > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  border-bottom: 1px solid var(--line-hair);
+  padding: 10px 0;
+}
+
+.autopilot-delivery-summary dt {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 760;
+}
+
+.autopilot-delivery-summary dd {
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: right;
+}
+
+.autopilot-delivery-notice {
+  border-radius: 9px;
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue);
+  font-size: 10px;
+  line-height: 1.5;
+  padding: 9px 10px;
+}
+
+.autopilot-delivery-jobs {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 0;
+  margin: 4px 0 10px;
+  overflow: auto;
+}
+
+.autopilot-delivery-jobs h3 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  background: var(--ink-raised);
+  color: var(--text-secondary);
+  font-size: 11px;
+  padding-bottom: 4px;
+}
+
+#autopilot-delivery-job-list {
+  display: grid;
+  gap: 8px;
+}
+
+.autopilot-delivery-job {
+  display: grid;
+  gap: 4px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 9px;
+}
+
+.autopilot-delivery-job strong {
+  color: var(--text-primary);
+  font-size: 11px;
+}
+
+.autopilot-delivery-job span {
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.autopilot-delivery-job p {
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.autopilot-delivery-notice.is-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.autopilot-dialog-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 9px;
+  margin-top: 4px;
+}
+
+.autopilot-dialog-actions button {
+  min-height: 44px;
+  border-radius: 10px;
+}
+
+.autopilot-dialog-footnote {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+.autopilot-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .autopilot-card {
+    padding: 14px;
+  }
+
+}
+
+@media (max-width: 360px) {
+  .autopilot-pause-actions,
+  .autopilot-dialog-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .autopilot-result-summary {
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+
+  .autopilot-result-summary .secondary-button {
+    grid-column: 1 / -1;
+  }
+
+  .autopilot-result-actions {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+  }
+
+  .autopilot-title-row h2 {
+    font-size: 23px;
+  }
+
+  .autopilot-resume-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .autopilot-resume-card .autopilot-link-button {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: end;
+    padding: 0 8px;
+  }
+
+  .autopilot-task-controls {
+    grid-template-columns: 1fr;
+  }
+}

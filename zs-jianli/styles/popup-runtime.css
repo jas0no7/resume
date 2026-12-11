@@ -1,0 +1,109 @@
+.scene-rail button.active {
+  border-color: var(--line-blue);
+  background: var(--brand-primary);
+  color: var(--text-on-brand);
+}
+
+.runtime-card {
+  margin-bottom: 10px;
+  padding: 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.runtime-business-list {
+  display: grid;
+  gap: 8px;
+}
+
+.runtime-item {
+  padding: 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--surface-raised);
+}
+
+.runtime-item.running {
+  border-color: var(--line-blue);
+  background: var(--brand-blue-tint);
+}
+
+.runtime-item.succeeded {
+  border-color: var(--success-line);
+  background: var(--success-soft);
+}
+
+.runtime-item.failed {
+  border-color: var(--danger-line);
+  background: var(--danger-soft);
+}
+
+.runtime-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.runtime-title strong {
+  font-size: 13px;
+}
+
+.runtime-status,
+.mini-tool [id$="-status"],
+#account-credit-copy,
+.mock-label {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.runtime-item.failed .runtime-status,
+.mini-tool [data-status="failed"] {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.runtime-item.running .runtime-status,
+.mini-tool [data-status="running"] {
+  background: var(--brand-primary);
+  color: var(--text-on-brand);
+}
+
+.runtime-item.succeeded .runtime-status,
+.mini-tool [data-status="succeeded"] {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.mini-tool [data-status="mock"],
+.score-card.mock #tool-match-status,
+#account-credit-copy {
+  background: var(--surface-raised);
+  color: var(--text-muted);
+}
+
+.runtime-item p {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.42;
+}
+
+.mini-tool {
+  position: relative;
+}
+
+.mini-tool [id$="-status"] {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}

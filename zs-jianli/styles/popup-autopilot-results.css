@@ -1,0 +1,402 @@
+.autopilot-result-summary {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.autopilot-result-context {
+  display: grid;
+  gap: 12px;
+}
+
+.autopilot-result-condition {
+  display: grid;
+  gap: 5px;
+}
+
+.autopilot-result-condition span {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.autopilot-result-condition strong {
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.autopilot-result-metrics {
+  margin-top: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-hair);
+}
+
+.autopilot-result-icon {
+  background: var(--success-soft);
+}
+
+.autopilot-result-summary h2 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.autopilot-result-summary p {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.autopilot-result-summary .secondary-button {
+  min-height: 40px;
+  border-radius: 10px;
+}
+
+.autopilot-result-actions {
+  display: flex;
+  gap: 6px;
+}
+
+#autopilot-retry {
+  display: none;
+}
+
+.autopilot-page[data-autopilot-mode="failed"] #autopilot-retry {
+  display: inline-flex;
+}
+
+.autopilot-cart-card {
+  padding: 12px;
+}
+
+.autopilot-selection-row {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px 10px;
+}
+
+.autopilot-selection-row strong {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.autopilot-selection-row > span {
+  display: inline-flex;
+  gap: 12px;
+}
+
+.autopilot-selection-row button {
+  min-height: 28px;
+  background: transparent;
+  color: var(--brand-blue);
+  font-size: 11px;
+  font-weight: 760;
+}
+
+.autopilot-cart-status {
+  margin: 0 2px 9px;
+  border-radius: 8px;
+  background: var(--brand-blue-tint);
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.45;
+  padding: 8px 10px;
+}
+
+.autopilot-cart-status.is-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.autopilot-cart-list {
+  display: grid;
+  gap: 10px;
+}
+
+.autopilot-cart-item {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 13px;
+  box-shadow: none;
+}
+
+.autopilot-cart-select {
+  display: grid;
+  align-content: start;
+  padding-top: 3px;
+}
+
+.autopilot-cart-select input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand-blue);
+}
+
+.autopilot-cart-body {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.autopilot-cart-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.autopilot-cart-title-link {
+  min-width: 0;
+  overflow: hidden;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 0;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.autopilot-cart-item.is-queued,
+.autopilot-cart-item.is-delivering,
+.autopilot-cart-item.is-delivered,
+.autopilot-cart-item.is-compact {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.autopilot-cart-message {
+  display: grid;
+  gap: 6px;
+}
+
+.autopilot-cart-copy-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.autopilot-cart-message summary {
+  display: none;
+}
+
+.autopilot-cart-title-link:hover {
+  color: var(--brand-blue);
+}
+
+.autopilot-score-badge {
+  flex: 0 0 auto;
+  padding: 4px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue);
+  font-size: 10px;
+  font-weight: 820;
+}
+
+.autopilot-cart-meta,
+.autopilot-cart-reason {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.autopilot-cart-reason {
+  color: var(--text-secondary);
+}
+
+.autopilot-cart-delivery-error {
+  border-radius: 8px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 10px;
+  line-height: 1.45;
+  padding: 8px;
+}
+
+/* 已投递但简历图片没发出去：是提醒不是失败，用警告色和红色的真失败区分开。 */
+.autopilot-cart-delivery-warning {
+  border-radius: 8px;
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: 10px;
+  line-height: 1.45;
+  padding: 8px;
+}
+
+.autopilot-cart-state {
+  width: max-content;
+  margin: 0;
+  padding: 4px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 760;
+}
+
+.autopilot-cart-state.is-failed {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.autopilot-cart-state.is-delivered {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* 「已投递但简历图片没发出去」的胶囊同时带 is-delivered 与 is-partial，两者特异度相同，
+   只靠书写顺序决胜负太脆——类属性里的顺序不参与层叠，改动排版就会静默失效。
+   这里显式写成两个类的组合（特异度 0,3,0），压过上面的成功绿。 */
+.autopilot-cart-state.is-delivered.is-partial {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.autopilot-cart-message {
+  border-top: 1px solid var(--line-hair);
+  padding-top: 8px;
+}
+
+.autopilot-cart-message summary {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.autopilot-cart-message summary::-webkit-details-marker {
+  display: none;
+}
+
+.autopilot-cart-textarea {
+  width: 100%;
+  min-height: 72px;
+  margin-top: 7px;
+  border: 1px solid var(--line-blue);
+  border-radius: 9px;
+  outline: none;
+  background: var(--surface-inset);
+  color: var(--text-primary);
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 9px;
+  resize: vertical;
+}
+
+.autopilot-cart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.autopilot-greeting-actions:has(button:not([hidden])) {
+  margin: 0 0 12px;
+}
+
+.autopilot-greeting-actions button {
+  max-width: 100%;
+  padding: 8px 10px;
+  background: transparent;
+  text-align: left;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+.autopilot-cart-open,
+.autopilot-cart-remove {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--surface-raised);
+  font-size: 10px;
+  font-weight: 740;
+}
+
+.autopilot-cart-open {
+  border: 1px solid var(--line-blue);
+  color: var(--brand-blue);
+}
+
+.autopilot-cart-remove {
+  border: 1px solid var(--line-soft);
+  color: var(--text-muted);
+}
+
+.autopilot-cart-remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.autopilot-cart-empty {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+  padding: 20px 8px;
+}
+
+.autopilot-cart-empty strong {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.autopilot-delivery-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  display: grid;
+  gap: 9px;
+  padding: 12px;
+}
+
+.autopilot-delivery-bar .autopilot-switch-row {
+  min-height: 30px;
+}
+
+.autopilot-image-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.autopilot-image-option button {
+  min-height: 30px;
+  background: transparent;
+  color: var(--brand-blue);
+  font-size: 10px;
+  font-weight: 760;
+}
+.autopilot-membership-toast {
+  position: fixed;
+  inset: auto 16px 100px;
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  margin: 0 auto;
+  padding: 12px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-inner);
+  background: var(--ink-raised);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card-strong);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  pointer-events: none;
+}

@@ -1,0 +1,1150 @@
+.autopilot-page {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+/* 从别的页面点任务指示条跳过来时才出现：把用户送回他原本所在页面对应的场景 */
+.autopilot-follow-back {
+  margin-bottom: 10px;
+}
+
+.autopilot-task-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: -10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-soft);
+  border-bottom-color: transparent;
+  border-radius: 14px 14px 0 0;
+  background-color: var(--ink-raised);
+  background-image: linear-gradient(var(--surface), var(--surface));
+}
+
+.autopilot-head-actions {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.autopilot-page[data-autopilot-mode="running"] .autopilot-head-actions,
+.autopilot-page[data-autopilot-mode="paused"] .autopilot-head-actions,
+.autopilot-page[data-autopilot-mode="failed"] .autopilot-head-actions {
+  display: inline-flex;
+}
+
+.autopilot-head-btn {
+  display: none !important;
+}
+
+.autopilot-page[data-autopilot-mode="running"] #autopilot-pause,
+.autopilot-page[data-autopilot-mode="running"] #autopilot-stop,
+.autopilot-page[data-autopilot-mode="paused"] #autopilot-resume,
+.autopilot-page[data-autopilot-mode="failed"] #autopilot-retry,
+.autopilot-page[data-autopilot-mode="failed"] #autopilot-stop {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 30px;
+  height: 30px;
+  min-width: 0;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.autopilot-page[data-autopilot-mode="running"] #autopilot-pause.primary-button,
+.autopilot-page[data-autopilot-mode="paused"] #autopilot-resume.primary-button,
+.autopilot-page[data-autopilot-mode="failed"] #autopilot-retry.primary-button {
+  background: var(--brand-gradient);
+  color: var(--text-on-brand);
+}
+
+.autopilot-page[data-autopilot-mode="running"] #autopilot-stop.autopilot-danger-button,
+.autopilot-page[data-autopilot-mode="failed"] #autopilot-stop.autopilot-danger-button {
+  min-height: 30px;
+  height: 30px;
+  border: 1px solid var(--danger-line);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.autopilot-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 27px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 27px;
+  white-space: nowrap;
+}
+
+.autopilot-page[data-autopilot-tone="warning"] .autopilot-status-pill {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.autopilot-page[data-autopilot-tone="success"] .autopilot-status-pill {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.autopilot-page[data-autopilot-tone="danger"] .autopilot-status-pill {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.autopilot-page[data-autopilot-tone="active"] .autopilot-status-pill {
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue);
+}
+
+.autopilot-stack,
+.autopilot-view {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.autopilot-view {
+  display: none;
+}
+
+.autopilot-page[data-autopilot-mode="idle"] .autopilot-view-idle,
+.autopilot-page[data-autopilot-mode="running"] .autopilot-view-jobs,
+.autopilot-page[data-autopilot-mode="paused"] .autopilot-view-jobs,
+.autopilot-page[data-autopilot-mode="review"] .autopilot-view-jobs,
+.autopilot-page[data-autopilot-mode="failed"] .autopilot-view-jobs {
+  display: grid;
+}
+
+.autopilot-task-card {
+  display: grid;
+  gap: 0;
+  padding: 16px 14px 14px;
+  border-radius: 0 0 14px 14px;
+}
+
+.autopilot-task-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 780;
+  line-height: 1.4;
+}
+
+.autopilot-task-desc {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.autopilot-task-cond {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-inset);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.autopilot-task-live {
+  display: flex;
+  width: calc(100% + 16px);
+  margin: 8px -8px 0;
+  padding: 8px;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.autopilot-task-live:hover {
+  background: var(--surface-raised);
+}
+
+.autopilot-live-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.autopilot-page[data-autopilot-mode="paused"] .autopilot-live-dot,
+.autopilot-page[data-autopilot-tone="warning"] .autopilot-live-dot {
+  background: var(--warning);
+}
+
+.autopilot-page[data-autopilot-mode="failed"] .autopilot-live-dot,
+.autopilot-page[data-autopilot-tone="danger"] .autopilot-live-dot {
+  background: var(--danger);
+}
+
+.autopilot-page[data-autopilot-mode="running"] .autopilot-live-dot {
+  animation: autopilotLivePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes autopilotLivePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.autopilot-live-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.autopilot-live-copy strong {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.autopilot-live-copy small {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.autopilot-metrics {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.autopilot-metrics > div {
+  flex: 1;
+  padding: 10px 6px;
+  border-radius: 10px;
+  background: var(--surface-inset);
+  text-align: center;
+}
+
+.autopilot-metrics strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 780;
+  line-height: 1.25;
+}
+
+.autopilot-metrics span {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.autopilot-resume-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-hair);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+.autopilot-resume-row strong {
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
+.autopilot-resume-row-status {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.autopilot-idle-cta {
+  margin-top: 14px;
+}
+
+/* 主 CTA 在空闲态是「设置筛选条件」；终态且 0 结果时（data-autopilot-empty）改为「结束并重新设置条件」，
+   否则用户会被困在一屏没有任何按钮的结果页上。 */
+.autopilot-page:not([data-autopilot-mode="idle"]):not([data-autopilot-empty="1"]) .autopilot-idle-cta,
+.autopilot-page:not([data-autopilot-mode="idle"]) #autopilot-idle-resume-switch {
+  display: none;
+}
+
+.autopilot-page[data-autopilot-mode="idle"] .autopilot-task-cond,
+.autopilot-page[data-autopilot-mode="idle"] .autopilot-task-live,
+.autopilot-page[data-autopilot-mode="idle"] .autopilot-metrics,
+.autopilot-page[data-autopilot-mode="idle"] .autopilot-task-links,
+.autopilot-page[data-autopilot-mode="idle"] .autopilot-progress-details {
+  display: none !important;
+}
+
+.autopilot-page[data-autopilot-mode="review"] .autopilot-task-live {
+  display: none !important;
+}
+
+.autopilot-task-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-hair);
+}
+
+.autopilot-task-link {
+  flex: 1 1 calc(50% - 4px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 2px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 650;
+  text-align: left;
+}
+
+.autopilot-task-link:hover {
+  color: var(--brand-blue);
+}
+
+.autopilot-task-link:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#autopilot-open-execution-tab {
+  flex-basis: 100%;
+}
+
+.autopilot-section-label {
+  margin: 2px 2px 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.autopilot-result-copy {
+  margin: 0 2px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.autopilot-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.autopilot-delivery-block-note {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: 12px;
+}
+
+.autopilot-delivery-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.autopilot-delivery-actions .autopilot-danger-button {
+  flex: 1;
+}
+
+.autopilot-delivery-actions .autopilot-main-cta {
+  flex: 1.4;
+}
+
+.autopilot-image-option .link-btn,
+#autopilot-resume-image-preview.link-btn {
+  border: 0;
+  background: transparent;
+  color: var(--brand-blue);
+  font-size: 12.5px;
+  font-weight: 650;
+  padding: 2px 4px;
+}
+
+.autopilot-settings-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: min(90vh, 880px);
+  overflow: visible;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.autopilot-settings-sheet::backdrop {
+  background: var(--overlay-backdrop);
+  opacity: 1;
+  transition: opacity 240ms ease;
+}
+
+.autopilot-settings-panel {
+  display: grid;
+  max-height: min(90vh, 880px);
+  min-height: 0;
+  overflow: hidden;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  border-radius: 14px 14px 0 0;
+  background: var(--bg-base);
+  box-shadow: var(--shadow-panel);
+  transform: translateY(0);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.autopilot-settings-panel > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--ink-raised);
+  padding: 12px 16px;
+}
+
+.autopilot-settings-panel > header h2 {
+  font-size: 16px;
+}
+
+.autopilot-settings-content {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 16px 20px;
+}
+
+.autopilot-settings-footer {
+  display: grid;
+  gap: 8px;
+  padding: 12px 16px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line-soft);
+  background: var(--ink-raised);
+  box-shadow: var(--shadow-card-strong);
+}
+
+.autopilot-card,
+.autopilot-condition-card,
+.autopilot-execution-link,
+.autopilot-delivery-bar {
+  min-width: 0;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.autopilot-card {
+  padding: 16px;
+}
+
+.autopilot-card h2 {
+  margin: 0 0 12px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 840;
+}
+
+.autopilot-resume-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.autopilot-resume-copy {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  grid-column: 1 / 2;
+}
+
+.autopilot-resume-copy span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.autopilot-resume-copy strong {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.autopilot-resume-state {
+  grid-column: 1 / 2;
+  justify-self: start;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 780;
+  line-height: 24px;
+}
+
+.autopilot-resume-card.is-ready .autopilot-resume-state {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.autopilot-resume-card.is-error .autopilot-resume-state {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.autopilot-resume-card .autopilot-link-button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  z-index: 1;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--brand-blue-soft);
+}
+
+.autopilot-link-button,
+.autopilot-prefill-button {
+  background: transparent;
+  color: var(--brand-blue);
+  font-size: 12px;
+  font-weight: 760;
+}
+
+.autopilot-link-button {
+  min-height: 36px;
+  padding: 0 2px 0 8px;
+}
+
+.autopilot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.autopilot-primary-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.autopilot-settings-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.autopilot-settings-section-head h2,
+.autopilot-settings-section-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 840;
+}
+
+.autopilot-settings-section-title {
+  margin-bottom: 12px;
+}
+
+.autopilot-settings-section-label {
+  margin: 4px 2px -2px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.autopilot-settings-section-head .autopilot-prefill-button {
+  min-height: 32px;
+  margin-top: 0;
+}
+
+.autopilot-primary-fields .autopilot-field {
+  grid-column: auto;
+}
+
+.autopilot-field {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.autopilot-field.full {
+  grid-column: 1 / -1;
+}
+
+.autopilot-field-help {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.autopilot-exclude-switches {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+
+.autopilot-scope-card .autopilot-field input[type="number"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line-blue);
+  border-radius: 9px;
+  background: var(--surface-inset);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 650;
+  padding: 0 11px;
+  outline: none;
+}
+
+.autopilot-scope-card .autopilot-field input[type="number"]:focus {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(91, 133, 255, 0.25);
+}
+
+.autopilot-keyword-editor {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--line-blue);
+  border-radius: 9px;
+  background: var(--surface-inset);
+}
+
+.autopilot-keyword-editor:focus-within {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(91, 133, 255, 0.25);
+}
+
+.autopilot-keyword-tags {
+  display: contents;
+}
+
+.autopilot-keyword-tag {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 26px;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px 3px 8px;
+  border-radius: 7px;
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.autopilot-keyword-tag span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.autopilot-keyword-tag button {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.autopilot-keyword-tag button:hover,
+.autopilot-keyword-tag button:focus-visible {
+  background: rgba(91, 133, 255, 0.28);
+}
+
+.autopilot-keyword-editor input {
+  flex: 1 1 120px;
+  min-width: 80px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+.autopilot-field > span {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 720;
+}
+
+.autopilot-score-threshold-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.autopilot-score-threshold-label output {
+  color: var(--brand-blue);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.autopilot-field input,
+.autopilot-field select,
+.autopilot-picker-trigger {
+  box-sizing: border-box;
+  min-height: 40px;
+  width: 100%;
+  border: 1px solid var(--line-blue);
+  border-radius: 10px;
+  outline: none;
+  background: var(--surface-inset);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 680;
+  padding: 10px 12px;
+}
+
+.autopilot-score-threshold-field input[type="range"] {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  accent-color: var(--brand-primary);
+  background: transparent;
+  cursor: pointer;
+}
+
+:is(.autopilot-primary-fields select, .autopilot-primary-fields .autopilot-picker-trigger) {
+  appearance: none;
+  padding: 10px 36px 10px 12px;
+  background-color: var(--surface-inset);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--accent-soft) 50%),
+    linear-gradient(135deg, var(--accent-soft) 50%, transparent 50%);
+  background-position:
+    calc(100% - 17px) 50%,
+    calc(100% - 13px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+}
+
+.autopilot-field input:focus,
+.autopilot-field select:focus,
+.autopilot-picker-trigger:focus-visible {
+  border-color: var(--line-strong);
+  box-shadow: 0 0 0 3px rgba(91, 133, 255, 0.2);
+}
+
+.autopilot-picker-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.autopilot-picker-trigger strong {
+  overflow: hidden;
+  font-weight: 680;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.autopilot-advanced-card summary em,
+.autopilot-advanced-card summary b {
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+.autopilot-field select:disabled,
+.autopilot-picker-trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.autopilot-prefill-button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.autopilot-prefill-button img {
+  width: 16px;
+  height: 16px;
+}
+
+.autopilot-filter-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.autopilot-filter-state .is-error,
+.autopilot-field-note.is-error,
+.autopilot-start-status.is-error,
+.autopilot-control-status.is-error {
+  color: var(--danger);
+}
+
+.autopilot-field-note {
+  margin: 7px 0 0;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.autopilot-advanced-card {
+  padding: 0;
+}
+
+.autopilot-advanced-card > summary,
+.autopilot-progress-details > summary {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  padding: 0 16px;
+}
+
+.autopilot-progress-details {
+  margin-top: 10px;
+  border-top: 1px solid var(--line-hair);
+  padding-top: 4px;
+}
+
+.autopilot-progress-details > summary {
+  min-height: 34px;
+  padding: 0 2px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.autopilot-progress-details > summary::after {
+  margin-left: auto;
+  color: var(--text-faint);
+  content: "›";
+  font-size: 14px;
+  transform: none;
+}
+
+.autopilot-progress-details .autopilot-progress-list {
+  display: none;
+}
+
+.autopilot-advanced-card > summary::-webkit-details-marker,
+.autopilot-progress-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.autopilot-advanced-card summary strong {
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.autopilot-advanced-card summary span {
+  flex: 1;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.autopilot-advanced-card[open] summary b,
+.autopilot-progress-details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+#autopilot-local-filters {
+  padding: 0;
+}
+
+@starting-style {
+  .autopilot-settings-sheet[open] .autopilot-settings-panel {
+    transform: translateY(105%);
+  }
+
+  .autopilot-settings-sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .autopilot-settings-panel,
+  .autopilot-settings-sheet::backdrop {
+    transition-duration: 0.01ms;
+  }
+}
+
+.autopilot-switch-row {
+  display: flex;
+  grid-column: 1 / -1;
+  min-height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 720;
+}
+
+.autopilot-switch-row input {
+  position: relative;
+  appearance: none;
+  width: 34px;
+  height: 20px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-pill);
+  outline: none;
+  background: var(--line-blue);
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.autopilot-switch-row input::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--control-thumb);
+  box-shadow: var(--shadow-input);
+  content: "";
+  transition: transform 150ms ease;
+}
+
+.autopilot-switch-row input:checked {
+  background: var(--brand-primary);
+}
+
+.autopilot-switch-row input:checked::after {
+  transform: translateX(14px);
+}
+
+.autopilot-switch-row input:focus-visible,
+.autopilot-scope-grid input:focus-visible {
+  box-shadow: 0 0 0 3px rgba(91, 133, 255, 0.28);
+}
+
+.autopilot-scope-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.autopilot-scope-grid label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 58px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.autopilot-scope-copy {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+}
+
+.autopilot-scope-copy > img {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.autopilot-scope-copy > span,
+.autopilot-scope-copy strong,
+.autopilot-scope-copy small {
+  display: block;
+}
+
+.autopilot-scope-copy strong {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 760;
+}
+
+.autopilot-scope-copy small {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.autopilot-scope-control {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  border: 1px solid var(--line-blue);
+  border-radius: 9px;
+  background: var(--surface-inset);
+}
+
+.autopilot-scope-grid input {
+  width: 38px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 780;
+  text-align: right;
+}
+
+.autopilot-scope-control em {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-style: normal;
+}
+
+.autopilot-compliance,
+.autopilot-info-strip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--line-blue);
+  border-radius: 10px;
+  background: var(--brand-blue-soft);
+  color: var(--text-secondary);
+}
+
+.autopilot-compliance {
+  min-height: 44px;
+  padding: 9px 12px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.autopilot-compliance img {
+  width: 18px;
+  height: 18px;
+}
+
+.autopilot-start-status,
+.autopilot-control-status {
+  min-height: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.autopilot-start-status:empty,
+.autopilot-control-status:empty {
+  display: none;
+}
+
+.autopilot-main-cta {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 11px;
+  font-size: 15px;
+}
+
+/* 「自动发送图片简历」一行：文案在左（其中「图片简历」四个字可点开预览），开关在右。
+   原来是「自动发送 [开关] 图片版简历」——文案被开关劈成两半，读起来是断的。 */
+.autopilot-image-option .autopilot-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.autopilot-image-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+/* 「图片简历」在 label 内部，点它必须只开预览、不能顺手把开关也切了 */
+.autopilot-image-label .link-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-soft);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* 下载中：直接把开关的滑块变成转圈的环，不外挂一个菊花。
+   开关本身同时 disabled——避免在"开着但图还没有"的中间态被投递读到。
+   加载期间 checkbox 是未选中的，滑块停在左侧、transform 没被 translateX 占用，
+   所以可以直接拿 transform 做旋转。 */
+.autopilot-switch-row input[data-loading="1"] {
+  background: var(--brand-blue-soft);
+  cursor: progress;
+}
+
+.autopilot-switch-row input[data-loading="1"]::after {
+  border: 2px solid rgba(120, 150, 255, 0.35);
+  border-top-color: var(--accent);
+  background: transparent;
+  box-shadow: none;
+  animation: autopilot-switch-loading 0.7s linear infinite;
+}
+
+@keyframes autopilot-switch-loading { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .autopilot-switch-row input[data-loading="1"]::after { animation-duration: 2.5s; }
+}

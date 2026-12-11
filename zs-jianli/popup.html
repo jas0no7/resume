@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UP 求职助手</title>
+  <link rel="stylesheet" href="styles/popup-theme.css">
+  <link rel="stylesheet" href="styles/popup-theme-controls.css">
+  <link rel="stylesheet" href="styles/popup-agent.css">
+  <link rel="stylesheet" href="styles/popup-header.css">
+  <link rel="stylesheet" href="styles/popup-agent-chat.css">
+  <link rel="stylesheet" href="styles/popup-agent-thinking.css">
+  <link rel="stylesheet" href="styles/popup-agent-tools-ui.css">
+  <link rel="stylesheet" href="styles/popup-agent-composer.css">
+  <link rel="stylesheet" href="styles/popup-agent-drawer.css">
+  <link rel="stylesheet" href="styles/popup-account.css">
+  <link rel="stylesheet" href="styles/popup-tools.css">
+  <link rel="stylesheet" href="styles/popup-scene.css">
+  <link rel="stylesheet" href="styles/popup-job-detail.css">
+  <link rel="stylesheet" href="styles/popup-tools-state.css">
+  <link rel="stylesheet" href="styles/popup-logs.css">
+  <link rel="stylesheet" href="styles/popup-autopilot.css">
+  <link rel="stylesheet" href="styles/popup-autopilot-task.css">
+  <link rel="stylesheet" href="styles/popup-autopilot-results.css">
+  <link rel="stylesheet" href="styles/popup-autopilot-dialog.css">
+  <link rel="stylesheet" href="styles/popup-autopilot-picker.css">
+  <link rel="stylesheet" href="styles/popup-autopilot-history.css">
+  <link rel="stylesheet" href="styles/popup-ats-application.css">
+  <link rel="stylesheet" href="styles/popup-boss-conversation.css">
+</head>
+<body>
+  <div id="autopilot-membership-toast" class="autopilot-membership-toast" popover="manual" role="status" aria-live="polite"></div>
+  <div class="panel-shell" data-active-tab="tools-page" data-current-kind="neutral">
+    <header class="panel-header">
+      <div class="brand">
+        <img class="brand-logo-image" data-theme-logo src="icons/up-job-wordmark-dark.svg" alt="UP 求职">
+      </div>
+      <div class="header-actions">
+        <button class="header-credit-pill" id="header-credit-copy" type="button" title="账户与积分" aria-label="账户与积分">正在加载…</button>
+        <button class="header-round-button header-agent-only" id="agent-session-toggle" type="button" title="历史对话" aria-label="历史对话" aria-controls="session-drawer"><span aria-hidden="true">☰</span></button>
+        <button class="header-round-button header-agent-only" id="agent-new" type="button" title="新建对话" aria-label="新建对话"><span aria-hidden="true">＋</span></button>
+        <button class="header-round-button header-refresh-button" id="header-refresh" type="button" title="刷新面板" aria-label="刷新面板"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6v5h-5"/><path d="M18.5 15a7 7 0 1 1-1.7-8.1L20 11"/></svg></button>
+        <button class="header-round-button header-collapse-button" id="header-collapse" type="button" title="收起面板" aria-label="收起面板" hidden><span aria-hidden="true">✕</span></button>
+      </div>
+      <div class="panel-error-banner" id="panel-error-banner" role="alert" hidden><span id="panel-error-copy">面板运行异常，请刷新面板后重试。</span><div class="panel-error-actions"><button class="secondary-button" id="panel-error-refresh" type="button">刷新面板</button><button class="ghost-button" id="panel-error-dismiss" type="button">关闭</button></div></div>
+    </header>
+
+    <p id="account-login-error" role="status" hidden></p>
+    <div class="panel-status-row" id="panel-status-row">
+      <button class="panel-task-chip" id="panel-task-chip" type="button" hidden>
+        <span class="panel-task-spin" aria-hidden="true"></span>
+        <span class="panel-task-copy"><strong id="panel-task-label">自动筛选中</strong><small id="panel-task-detail">读取任务进度</small></span>
+        <span class="panel-task-go" aria-hidden="true">查看 ›</span>
+      </button>
+      <p class="panel-scene-chip" id="panel-scene-chip"><i class="panel-scene-dot" aria-hidden="true"></i><span id="panel-scene-status-label">通用页面</span></p>
+      <button class="header-round-button panel-theme-button" type="button" data-theme-cycle><span aria-hidden="true">◐</span><span class="sr-only" data-theme-mode-label>跟随系统</span></button>
+    </div>
+
+    <aside class="session-drawer" id="session-drawer" aria-label="历史对话">
+      <div class="drawer-head">
+        <strong>历史对话</strong>
+        <button class="icon-button small" id="session-drawer-close" type="button" title="关闭"><span>×</span></button>
+      </div>
+      <div class="history-login-empty"><p>登录后查看历史对话</p><button class="primary-button" data-auth-login="true" type="button">登录 UP 求职</button></div>
+      <div class="session-list" id="session-list"></div>
+    </aside>
+
+    <aside class="resume-drawer" id="resume-drawer" aria-label="简历">
+      <div class="drawer-head">
+        <div><strong>选择简历</strong><small class="resume-sync-status" id="resume-sync-status" role="status">等待同步</small></div>
+        <button class="text-button resume-refresh" id="resume-refresh" type="button">刷新</button>
+        <button class="icon-button small" id="resume-drawer-close" type="button" title="关闭"><span>×</span></button>
+      </div>
+      <div class="resume-login-empty"><strong>登录后查看你的简历</strong><p>同步简历列表，再选择本次使用的简历。</p><button class="primary-button wide" data-auth-login="true" type="button">登录 UP 求职</button></div>
+      <div class="resume-list" id="resume-list"></div>
+      <p class="resume-empty" id="resume-empty">登录后读取你的 UPCV 简历</p>
+      <div class="drawer-actions-row">
+        <button class="secondary-button" type="button" data-open-path="/dashboard/resumes">管理简历</button>
+        <button class="primary-button" type="button" data-open-path="/dashboard/upagent">深度优化</button>
+      </div>
+    </aside>
+
+    <main class="panel-pages">
+      <section class="tab-page agent-page" id="agent-page" aria-label="UPAgent 对话">
+        <div class="agent-page-head">
+          <!-- 网申助手引导卡片（任务 L 建、任务 M 加重）：只在申请表相态显示，静态文案、不带按钮；上传由用户自己在页面上完成。
+               品牌蓝浅底 + 左侧品牌色竖条 + 上传语义的内联 SVG，在深底上与对话气泡区分开。
+               原状态行下那行安全边界副文案已随任务 M 删除，状态行只留「已识别：网申申请表」。 -->
+          <article class="ats-assistant-guide" id="ats-assistant-guide" role="note" hidden>
+            <span class="ats-assistant-guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span>
+            <p>点「帮我填表单」：我会先把你选中的简历传到上传区、等站点解析，再补剩下的空字段；你也可以先自己上传再点。网申过程中的问题随时问我。</p>
+          </article>
+          <!-- 网申助手：首次使用说明卡，只在申请表相态出现（确认后本地记忆）。 -->
+          <article class="ats-assistant-notice" id="ats-assistant-notice" role="note" hidden>
+            <p>网申助手会读取当前表单里已填的内容（含站点解析结果），发送到 UPCV 服务端仅用于本次会话；不会替你提交；上传简历与写入字段都需要你确认。</p>
+            <button class="secondary-button" id="ats-assistant-notice-ack" type="button">知道了</button>
+          </article>
+        </div>
+
+        <section class="agent-message-list" id="agent-message-list" aria-live="polite"></section>
+      </section>
+
+      <section class="tab-page tools-page active" id="tools-page" aria-label="工具状态" data-current-scene="neutral" data-current-kind="neutral">
+        <article class="tool-context-card" id="tool-context-card" hidden>
+          <div class="context-pill" id="context-pill">
+            <span class="context-dot"></span>
+            <span id="context-label">识别中</span>
+          </div>
+          <h2 id="context-title">正在读取当前页面</h2>
+          <p id="context-copy">插件会根据当前标签页展示可用的求职工具。</p>
+        </article>
+
+        <section class="scene-panel" data-scene-panel="neutral">
+          <article class="scene-card neutral-guide-card" id="neutral-guide-card">
+            <h2>随时召唤 UP 求职助手</h2>
+            <p>在 BOSS / 网申页面打开我，或直接告诉 UpAgent 你的需求。</p>
+            <div class="action-row"><button class="primary-button" id="neutral-open-upcv" type="button" data-open-path="/">打开 UPCV 主站</button></div>
+          </article>
+        </section>
+
+        <section class="scene-panel" data-scene-panel="social-list">
+          <div class="social-list-hub">
+            <button class="social-current-job-entry is-loading" id="social-current-job-entry" type="button" aria-live="polite" disabled>
+              <span class="social-entry-kicker">当前职位</span>
+              <strong id="social-current-job-title">正在读取当前职位</strong>
+              <small id="social-current-job-company">请在左侧选择一个职位</small>
+              <span class="social-current-job-facts"><em id="social-current-job-salary">--</em><em id="social-current-job-city">--</em></span>
+              <span class="social-current-job-action">查看职位诊断 ›</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="scene-panel job-detail-scene" data-scene-panel="job-detail">
+          <button class="workspace-back" id="job-detail-back" type="button" hidden>‹ <span id="job-detail-back-label">返回主页面</span></button>
+          <article class="scene-card job-summary-card"><div class="job-summary-layout"><span class="job-summary-icon"><img src="icons/ui-briefcase.svg" alt=""></span><div class="job-summary-body"><h2 id="current-job-title">当前职位详情</h2><p class="current-job-meta" id="current-job-meta">等待读取公司、城市和薪资</p><div class="job-tag-row" id="job-tag-row"><span>AIGC</span><span>数据分析</span><span>产品设计</span><span>大模型</span></div></div><span class="job-summary-caret">›</span></div></article>
+          <article class="scene-card job-diagnosis-card" id="job-diagnosis-card"><div class="job-diagnosis-head"><div class="job-diagnosis-copy"><h2>匹配诊断</h2><p class="job-card-subtitle" id="job-diagnosis-subtitle">基于当前职位 + 当前简历生成</p><p class="job-diagnosis-headline" id="job-diagnosis-headline">产品经理背景，运营经验偏少，但内容与数据能力可迁移</p></div><div class="score-ring job-match-ring" id="job-match-ring"><strong id="job-match-score">86</strong><span>匹配度</span></div></div><div class="job-diagnosis-skeleton" aria-hidden="true"><span class="skeleton-ring"></span><div class="skeleton-lines"><span></span><span></span><span></span><span></span></div><div class="skeleton-list"><span></span><span></span><span></span></div></div><div class="job-diagnosis-content"><section class="job-signal-card job-signal-card-success"><div class="job-signal-title"><h3>优势</h3></div><div class="job-point-list" id="job-strength-list"><p><strong>内容生态与资源营销经验：</strong>在 B 站校园团主导种草推送策略，具备内容分发与用户增长思维。</p><p><strong>数据分析与 A/B 测试能力：</strong>能基于用户行为追踪与策略迭代，支撑运营增长目标。</p><p><strong>跨团队协作与项目管理：</strong>具备传播排期、复盘机制和多平台协作经验。</p></div></section><section class="job-signal-card job-signal-card-warning"><div class="job-signal-title"><h3>短板</h3></div><div class="job-point-list" id="job-gap-list"><p><strong>缺少垂直领域运营经验：</strong>简历中未体现少儿课程、教育、公众号等平台运营实践。</p><p><strong>社群运营与私域裂变经验不足：</strong>用户留存、活跃管理和裂变实践证据还不够直接。</p><p><strong>学历专业不符：</strong>岗位优先市场营销、新闻传播方向，可补充相关课程或证书。</p></div></section></div></article>
+          <article class="scene-card job-suggestion-block" id="job-suggestion-card"><div class="job-suggestion-content"><h2>下一步建议</h2><ul id="job-suggestion-list"><li>在投递岗位简历中，补充具体新媒体内容运营或社群互动案例，增强对岗位需求的匹配。</li><li>添加一个与新媒体运营相关的个人项目，如运营小红书或短视频账号并复盘结果。</li><li>同时开始准备新媒体类工具和干货输出知识，提升软技能运营相关度。</li></ul><button class="primary-button wide" id="job-resume-optimize" type="button" data-open-path="/dashboard/upagent">针对岗位优化简历</button></div><div class="job-suggestion-skeleton job-card-skeleton" aria-hidden="true"><span class="skeleton-title"></span><div class="skeleton-list"><span></span><span></span><span></span></div><span class="skeleton-button"></span></div></article>
+          <article class="scene-card job-greeting-card job-greeting-preview-card" id="job-greeting-card"><div class="job-greeting-content"><h2>AI 打招呼语</h2><p id="job-greeting-copy">你好，我关注到这个岗位需要内容运营、数据分析和跨团队协作能力。我的简历里有内容增长、项目推进和数据复盘经验，希望有机会进一步沟通岗位匹配度。</p><p class="job-greeting-feedback" id="job-greeting-feedback" role="status" aria-live="polite" hidden></p><button class="secondary-button wide" id="job-greeting-apply" type="button">使用这段打招呼语沟通</button></div><div class="job-greeting-skeleton job-card-skeleton" aria-hidden="true"><span class="skeleton-title"></span><div class="skeleton-paragraph"><span></span><span></span><span></span></div><span class="skeleton-button"></span></div></article>
+        </section>
+
+        <section class="scene-panel" data-scene-panel="messages">
+          <div class="boss-conversation-root" id="boss-conversation-root">
+            <div class="ca-status-strip">
+              <div class="ca-status-left">
+                <i class="ca-status-dot" aria-hidden="true"></i>
+                <span id="ca-status-label">等待识别沟通页</span>
+              </div>
+            </div>
+
+            <div class="ca-panel-scroll">
+              <div data-ca-screen="outside" hidden>
+                <article class="ca-card">
+                  <div class="ca-hint-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 12.5z"/><path d="M8 8.5h8M8 11.5h5"/></svg>
+                  </div>
+                  <div class="ca-card-title">打开 BOSS 沟通页</div>
+                  <p class="ca-card-desc">请打开 BOSS 直聘沟通页后再使用回复辅助。</p>
+                </article>
+              </div>
+
+              <div data-ca-screen="guide" class="ca-stack">
+                <article class="ca-card">
+                  <div class="ca-hint-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 12.5z"/><path d="M8 8.5h8M8 11.5h5"/></svg>
+                  </div>
+                  <div class="ca-card-title">打开左侧某个对话</div>
+                  <p class="ca-card-desc">打开对话后，UP 求职助手会基于当前职位、你的简历和历史对话，辅助你处理消息、生成回复。</p>
+                </article>
+                <article class="ca-card">
+                  <div class="ca-card-title ca-card-title-sm">批量回复</div>
+                  <p class="ca-card-desc ca-card-desc-sm">Agent 帮助你处理所有未读消息，并向未回复的招聘者发送追聊消息。</p>
+                  <button class="ca-btn ca-btn-ghost ca-btn-block" type="button" disabled>正在开发中</button>
+                </article>
+              </div>
+
+              <div data-ca-screen="active" class="ca-stack" hidden>
+                <div class="ca-section-label">当前职位</div>
+                <article class="ca-card ca-job-card">
+                  <div class="ca-job-top">
+                    <div class="ca-job-logo" id="ca-job-logo">职</div>
+                    <div class="ca-job-head">
+                      <div class="ca-card-title" id="ca-job-title">当前沟通职位</div>
+                      <div class="ca-job-sub" id="ca-job-meta">等待读取职位信息</div>
+                    </div>
+                    <div class="ca-job-salary" id="ca-job-salary"></div>
+                  </div>
+                  <button class="ca-btn ca-btn-primary ca-btn-block" id="ca-insight-button" type="button">分析职位匹配度</button>
+                  <div class="ca-loading" id="ca-insight-loading"><i class="ca-spinner" aria-hidden="true"></i>正在分析职位匹配度…</div>
+                  <div class="ca-insight-result" id="ca-insight-result" role="status"></div>
+                </article>
+
+                <div class="ca-section-label">回复协助</div>
+                <article class="ca-card">
+                  <div class="ca-reply-head">
+                    <div class="ca-reply-title">生成回复语</div>
+                    <span class="ca-status-chip" id="ca-mode-chip">手动</span>
+                  </div>
+                  <div class="ca-ctx-rows">
+                    <div class="ca-ctx-row">
+                      <span class="ca-ctx-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 19.5c1.4-3 4-4.5 7-4.5s5.6 1.5 7 4.5"/></svg></span>
+                      <span class="ca-ctx-label">当前联系人</span>
+                      <span class="ca-ctx-value" id="ca-contact-label">—</span>
+                    </div>
+                    <div class="ca-ctx-row">
+                      <span class="ca-ctx-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12h17"/></svg></span>
+                      <span class="ca-ctx-label">沟通职位</span>
+                      <span class="ca-ctx-value" id="ca-ctx-job-label">—</span>
+                    </div>
+                    <div class="ca-ctx-row">
+                      <span class="ca-ctx-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8L19 8.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V9h5M8.5 13h7M8.5 16.5h5"/></svg></span>
+                      <span class="ca-ctx-label">当前简历</span>
+                      <span class="ca-ctx-value" id="ca-resume-label">未选择简历</span>
+                    </div>
+                  </div>
+                  <div class="ca-basis" aria-label="回复生成依据">
+                    <span class="ca-basis-label">生成依据</span>
+                    <span>职位</span><span>简历</span><span>历史对话</span>
+                  </div>
+                  <p class="ca-warning" id="ca-warnings" hidden></p>
+                  <p class="ca-error" id="ca-error" hidden></p>
+                  <button class="ca-btn ca-btn-primary ca-btn-block" id="ca-generate-button" type="button">生成回复语</button>
+                  <button class="ca-btn ca-btn-ghost ca-btn-block" id="ca-retry-button" type="button" hidden>重新读取会话</button>
+                  <div class="ca-loading" id="ca-reply-loading"><i class="ca-spinner" aria-hidden="true"></i>正在生成回复草稿…</div>
+                  <div class="ca-draft-box" id="ca-draft-box">
+                    <div class="ca-draft-label">
+                      <span>回复草稿 · 可直接编辑</span>
+                      <span id="ca-draft-count">0 字</span>
+                    </div>
+                    <textarea id="ca-draft-text" maxlength="300" aria-label="可编辑回复草稿" placeholder="生成后可在这里编辑，再复制或填入输入框"></textarea>
+                    <div class="ca-draft-actions" id="ca-draft-actions" hidden>
+                      <button class="ca-light-btn" id="ca-regenerate-button" type="button">重新生成</button>
+                      <button class="ca-light-btn" id="ca-copy-button" type="button">复制草稿</button>
+                      <button class="ca-light-btn ca-light-btn-fill" id="ca-fill-button" type="button">填入输入框</button>
+                    </div>
+                    <div class="ca-feedback" id="ca-draft-feedback" role="status">填入草稿，不自动发送。</div>
+                  </div>
+                  <div class="ca-auto-row">
+                    <div>
+                      <div class="ca-auto-title">自动生成回复语</div>
+                      <div class="ca-auto-sub">开启后，新打开的对话自动生成一版草稿</div>
+                    </div>
+                    <label class="ca-switch" aria-label="自动生成回复语开关">
+                      <input id="ca-auto-generate" type="checkbox">
+                      <span class="ca-switch-track"></span>
+                    </label>
+                  </div>
+                  <div class="ca-auto-intro" id="ca-auto-intro">
+                    <span class="ca-auto-intro-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.3"/></svg></span>
+                    <div>
+                      <strong>什么是自动生成回复语？</strong>
+                      <p id="ca-auto-hint">开启后，之后每打开一个新对话，UP 求职助手会自动根据当前职位、你的简历和历史对话生成一版回复并写入 BOSS 输入框。你可直接修改后手动发送，也可点「换一换」重新生成；不会自动发送。开启前已打开的对话不会立即生成。</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="scene-panel" data-scene-panel="ats-form">
+          <!-- 网申申请表场景直接落在对话视图（panelViewForScene → agent-page，见 popup/shared/tabs.ts）：
+               面板即网申助手（开场白 + 对话）。经典一键卡片已下线，这里只保留场景占位。 -->
+          <ol class="step-list" id="ats-step-list" hidden></ol>
+        </section>
+
+        <section class="scene-panel" data-scene-panel="recovery">
+          <article class="tool-card featured"><div class="icon-tile spark">UP</div><div class="tool-body"><div class="tool-topline"><h2 id="featured-title">真实工具调用状态</h2><span class="tag-blue" id="featured-tag">等待调用</span></div><p id="featured-copy">UpAgent 或 daemon 调用已实现工具后，这里会同步展示真实运行结果。</p></div><div class="recovery-actions"><button class="secondary-button" id="featured-retry" type="button">重试</button><button class="primary-button" id="featured-button" type="button">查看日志</button></div></article>
+          <section class="runtime-card"><div class="section-title"><h2>任务状态</h2><span>来自真实工具日志</span></div><div class="runtime-business-list" id="runtime-business-list"></div></section>
+        </section>
+
+      </section>
+      <section class="autopilot-page" id="autopilot-page" aria-label="BOSS 自动筛选" data-autopilot-mode="idle" data-autopilot-tone="neutral" data-autopilot-phase="collecting" data-autopilot-task-status="idle">
+        <button class="workspace-back autopilot-follow-back" id="autopilot-follow-back" type="button" hidden>‹ <span>返回当前页面</span></button>
+        <header class="autopilot-task-head" id="autopilot-task-head">
+          <span class="autopilot-status-pill" id="autopilot-page-status">自动筛选</span>
+          <div class="autopilot-head-actions">
+            <button class="primary-button autopilot-head-btn" id="autopilot-pause" type="button" disabled>暂停</button>
+            <button class="primary-button autopilot-head-btn" id="autopilot-resume" type="button" disabled>继续</button>
+            <button class="primary-button autopilot-head-btn" id="autopilot-retry" type="button" disabled>重试</button>
+            <button class="autopilot-danger-button autopilot-head-btn" id="autopilot-stop" type="button" disabled>结束</button>
+            <button class="secondary-button autopilot-head-btn" id="autopilot-end-task" type="button">结束任务</button>
+          </div>
+        </header>
+        <div class="autopilot-stack">
+          <article class="autopilot-card autopilot-task-card" id="autopilot-progress">
+            <h2 class="autopilot-task-title" id="autopilot-page-title" tabindex="-1">开始筛选合适职位</h2>
+            <p class="autopilot-task-desc" id="autopilot-page-copy">设置条件后，将自动筛选出符合要求的职位</p>
+            <p class="autopilot-task-cond" id="autopilot-condition-summary" hidden>读取筛选条件中</p>
+            <button class="autopilot-task-live" id="autopilot-task-live" type="button" hidden>
+              <span class="autopilot-live-dot" aria-hidden="true"></span>
+              <span class="autopilot-live-copy"><strong id="autopilot-current-action">等待启动</strong><small id="autopilot-current-progress">等待任务进度</small></span>
+            </button>
+            <div class="autopilot-metrics" id="autopilot-task-metrics" hidden>
+              <div><strong id="autopilot-metric-screened">0</strong><span>已筛选职位</span></div>
+              <div><strong id="autopilot-metric-cart">0</strong><span>筛选出职位</span></div>
+            </div>
+            <div class="autopilot-resume-row" id="autopilot-task-resume-row">
+              <span>使用简历：<strong id="autopilot-idle-resume-title">正在读取当前简历</strong></span>
+              <button class="autopilot-link-button" id="autopilot-idle-resume-switch" type="button" data-resume-open>切换</button>
+            </div>
+            <small class="autopilot-resume-row-status" id="autopilot-idle-resume-status">读取中</small>
+            <button class="primary-button autopilot-main-cta autopilot-idle-cta" id="autopilot-open-settings" type="button">设置筛选条件</button>
+            <div class="autopilot-task-links" id="autopilot-task-links" hidden>
+              <button type="button" class="autopilot-task-link" data-autopilot-log-open>运行日志<span>›</span></button>
+              <button type="button" class="autopilot-task-link" id="autopilot-open-running-cart">待投列表 · <span id="autopilot-running-cart-link-count">0</span><span>›</span></button>
+              <button type="button" class="autopilot-task-link" id="autopilot-open-execution-tab" disabled>查看执行现场<span>›</span></button>
+            </div>
+            <details class="autopilot-progress-details" id="autopilot-progress-details" hidden>
+              <summary>查看详细进度</summary>
+              <div class="autopilot-progress-list">
+                <div class="autopilot-progress-line"><span>加载批次</span><strong id="autopilot-page-progress">—</strong></div>
+                <div class="autopilot-progress-line"><span>捕获 / 候选</span><strong id="autopilot-capture-progress">—</strong></div>
+                <div class="autopilot-progress-line"><span>详情</span><strong id="autopilot-detail-progress">—</strong></div>
+                <div class="autopilot-progress-line"><span>AI 评分</span><strong id="autopilot-score-progress">—</strong></div>
+                <div class="autopilot-progress-line"><span>本次入车</span><strong id="autopilot-cart-added">—</strong></div>
+                <div class="autopilot-progress-line"><span>今日已投</span><strong id="autopilot-delivered-today">0</strong></div>
+                <div class="autopilot-progress-line"><span>购物车</span><strong><span id="autopilot-cart-count">0</span> 个</strong></div>
+              </div>
+            </details>
+            <span id="autopilot-task-status" hidden>待开始</span>
+            <ol class="autopilot-stepper" aria-label="筛选进度" hidden>
+              <li data-autopilot-step="0"><i>1</i><span>读取列表</span></li>
+              <li data-autopilot-step="1"><i>2</i><span>初步筛选</span></li>
+              <li data-autopilot-step="2"><i>3</i><span>分析详情</span></li>
+              <li data-autopilot-step="3"><i>4</i><span>AI 评估</span></li>
+              <li data-autopilot-step="4"><i>5</i><span>生成话术</span></li>
+              <li data-autopilot-step="5"><i>6</i><span>完成</span></li>
+            </ol>
+          </article>
+
+          <article class="autopilot-pause-banner" id="autopilot-pause-banner">
+            <span class="autopilot-warning-icon"><img src="icons/ui-zap.svg" alt=""></span>
+            <div><h2 id="autopilot-pause-title">需要完成 BOSS 验证</h2><p id="autopilot-pause-copy">任务已安全暂停，已完成的进度和待投递职位都会保留。</p></div>
+            <div class="autopilot-pause-actions"><button class="primary-button" id="autopilot-open-validation-tab" type="button" disabled>去 BOSS 处理</button><button class="secondary-button" id="autopilot-validation-resume" type="button" disabled>处理完成，继续任务</button></div>
+            <p class="autopilot-control-status" id="autopilot-validation-control-status" role="status" aria-live="polite"></p>
+          </article>
+
+          <section class="autopilot-view autopilot-view-idle" aria-label="自动筛选空闲状态">
+            <section class="autopilot-idle-history" aria-labelledby="autopilot-history-title">
+              <div class="autopilot-section-head"><h3 id="autopilot-history-title">历史任务</h3><button id="autopilot-history-clear" type="button" disabled>清空本地历史</button></div>
+              <p class="autopilot-history-status" id="autopilot-history-status" role="status" hidden></p>
+              <div class="autopilot-history-list" id="autopilot-history-list" hidden></div>
+              <section class="autopilot-first-guide" id="autopilot-first-guide" aria-label="第一次使用">
+                <p class="autopilot-first-guide-title">第一次使用？三步完成</p>
+                <div class="autopilot-first-guide-steps">
+                  <div class="autopilot-first-guide-step">
+                    <svg class="autopilot-guide-illu" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M14 19h7.4M30.6 19H50"/><circle cx="26" cy="19" r="4.6"/><path d="M14 32h21.4M44.6 32H50"/><circle cx="40" cy="32" r="4.6"/><path d="M14 45h3.4M26.6 45H50"/><circle cx="22" cy="45" r="4.6"/></svg>
+                    <p class="autopilot-guide-name">设置条件</p>
+                    <p class="autopilot-guide-desc">告诉助手想要什么职位</p>
+                  </div>
+                  <div class="autopilot-first-guide-step">
+                    <svg class="autopilot-guide-illu" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 12c-1.5 2.4 1.5 3.8 0 6.2M33 11c-1.5 2.4 1.5 3.8 0 6.2M40 12c-1.5 2.4 1.5 3.8 0 6.2" opacity=".55"/><path d="M17 25h27v11a11 11 0 0 1-11 11h-5a11 11 0 0 1-11-11V25Z"/><path d="M44 29h3.5a5.5 5.5 0 0 1 0 11H44"/><path d="M13 52h35"/></svg>
+                    <p class="autopilot-guide-name">喝杯咖啡休息会</p>
+                    <p class="autopilot-guide-desc">自动筛选并加入待投列表</p>
+                  </div>
+                  <div class="autopilot-first-guide-step">
+                    <svg class="autopilot-guide-illu" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M51.3 12.7 12.7 27.9 28.8 34.8 35.7 50.9Z"/><path d="M51.3 12.7 28.8 34.8"/></svg>
+                    <p class="autopilot-guide-name">一键投递</p>
+                    <p class="autopilot-guide-desc">复核后确认批量投递</p>
+                  </div>
+                </div>
+              </section>
+            </section>
+          </section>
+
+          <section class="autopilot-view autopilot-view-jobs" aria-label="筛选出的职位">
+            <p class="autopilot-section-label" id="autopilot-jobs-label">筛选出的职位</p>
+            <p class="autopilot-result-copy" id="autopilot-result-copy" hidden>筛选任务已完成</p>
+            <h2 class="autopilot-sr-only" id="autopilot-result-headline">本次筛出 0 个职位</h2>
+            <strong id="autopilot-result-condition-summary" hidden>读取筛选条件中</strong>
+            <strong id="autopilot-result-metric-screened" hidden>0</strong>
+            <strong id="autopilot-result-metric-cart" hidden>0</strong>
+            <article class="autopilot-card autopilot-cart-card" id="autopilot-cart">
+              <div class="autopilot-selection-row" id="autopilot-selection-row"><strong>已选择 <span id="autopilot-selected-count">0</span> / <span id="autopilot-cart-summary">0</span></strong><span><button id="autopilot-select-all" type="button">全选</button><button id="autopilot-clear-selection" type="button">清空</button></span></div>
+              <div class="autopilot-greeting-actions"><button class="autopilot-cart-open" id="autopilot-generate-greetings" type="button" disabled hidden>为选中的 0 个岗位生成打招呼语</button></div>
+              <p class="autopilot-cart-status" id="autopilot-cart-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+              <div class="autopilot-cart-list" id="autopilot-cart-list"><p class="autopilot-cart-empty">符合条件的职位会实时出现在这里。</p></div>
+            </article>
+            <div class="autopilot-info-strip" id="autopilot-delivered-today-strip" hidden><span><img src="icons/ui-zap.svg" alt=""></span><p>今日已投 <strong id="autopilot-delivered-today-results">0</strong> 个</p></div>
+            <p class="autopilot-control-status" id="autopilot-control-status" role="status" aria-live="polite"></p>
+            <p class="autopilot-delivery-block-note" id="autopilot-delivery-block-note" hidden>验证或登录未完成前，不能确认投递。</p>
+            <div class="autopilot-delivery-bar" id="autopilot-delivery-bar" hidden>
+              <div class="autopilot-image-option"><label class="autopilot-switch-row"><span class="autopilot-image-label">自动发送<button id="autopilot-resume-image-preview" type="button" class="link-btn">图片简历</button></span><input id="autopilot-include-resume-image" type="checkbox" role="switch"></label></div>
+              <div class="autopilot-delivery-actions">
+                <button class="autopilot-danger-button" id="autopilot-end-review" type="button">结束任务</button>
+                <button class="primary-button autopilot-main-cta" id="autopilot-deliver" type="button" disabled>确认投递 0 个职位</button>
+              </div>
+            </div>
+            <div id="autopilot-running-cart-preview" hidden></div>
+            <p id="autopilot-task-hint" hidden>请保持 BOSS 执行页开启</p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="agent-footer">
+      <button class="scene-handoff" id="scene-handoff" type="button" hidden>
+        <span class="scene-handoff-mark" aria-hidden="true"><img src="icons/icon-48.png" alt=""></span>
+        <span class="scene-handoff-copy" id="scene-handoff-copy">交给 UpAgent 接着做</span>
+        <span class="scene-handoff-caret" aria-hidden="true">›</span>
+      </button>
+      <!-- 输入框上方的快捷按钮行（任务 L 建、任务 M 改）：带图标的动作按钮（简历列表 / 帮我填表单 / 重新读取）；
+           「点一下即发送」的消息胶囊已移到对话区空态（popup/agent/render.ts）。内容由 popup/ats-application/index.ts
+           按页面相态渲染；BOSS 三页与 UPCV 工作台不渲染（保持隐藏）。 -->
+      <div class="agent-quick-bar" id="agent-quick-bar" hidden></div>
+      <div class="composer-row" id="agent-composer-row">
+        <textarea
+          id="agent-composer"
+          class="agent-composer"
+          rows="1"
+          maxlength="10000"
+          placeholder="问问 UpAgent：简历、岗位、面试都能聊"
+        ></textarea>
+        <button class="composer-action send-button is-send" id="agent-action" data-auth-label="登录后继续使用" type="button" title="发送"><span id="agent-action-icon"><img src="icons/ui-send.svg" alt=""></span></button>
+      </div>
+      <div class="footer-meta" hidden>
+        <span id="agent-status">就绪</span>
+      </div>
+      <p class="panel-privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>隐私数据保护已开启</span></p>
+    </footer>
+
+    <button class="log-fab" id="log-fab" type="button" aria-controls="log-drawer" aria-expanded="false" hidden>
+      <span><img src="icons/ui-list.svg" alt=""></span>
+      <strong>日志</strong>
+    </button>
+
+    <aside class="log-drawer" id="log-drawer" aria-label="调试日志">
+      <div class="log-drawer-head">
+        <div>
+          <strong>调试日志</strong>
+          <span>已脱敏，仅用于排障</span>
+        </div>
+        <div class="drawer-actions">
+          <button class="ghost-button" id="record-boss-send-diagnostic" type="button">导出 BOSS 发送诊断</button>
+          <button class="ghost-button" id="record-boss-list-probe" type="button">列表探针</button>
+          <button class="ghost-button" id="record-boss-trace" type="button">记录BOSS现场</button>
+          <button class="ghost-button" id="clear-logs" type="button">清空</button>
+          <button class="ghost-button" id="close-logs" type="button">收起</button>
+        </div>
+      </div>
+      <div class="logs" id="logs">
+        <div class="empty">暂无工具日志</div>
+      </div>
+    </aside>
+  </div>
+  <div id="global-dialogs">
+    <dialog class="autopilot-settings-sheet" id="autopilot-settings-dialog" aria-labelledby="autopilot-settings-title">
+      <div class="autopilot-settings-panel">
+        <header><h2 id="autopilot-settings-title">筛选条件设置</h2><button class="autopilot-dialog-close" id="autopilot-settings-close" type="button" aria-label="关闭">×</button></header>
+        <section class="autopilot-settings-content" aria-label="设置筛选条件">
+      <article class="autopilot-card" id="autopilot-setup">
+        <div class="autopilot-settings-section-head"><h2>求职条件</h2><button class="autopilot-prefill-button" id="autopilot-prefill" type="button" disabled><img src="icons/ui-edit.svg" alt=""><span id="autopilot-prefill-label">从求职意向填入</span></button></div>
+        <div class="autopilot-grid autopilot-primary-fields" id="autopilot-local-filters">
+          <label class="autopilot-field full"><span>关键词</span><input id="autopilot-keyword" type="text" placeholder="产品经理"></label>
+          <label class="autopilot-field"><span>城市</span><input id="autopilot-city" type="hidden"><button class="autopilot-picker-trigger" id="autopilot-city-trigger" type="button" data-boss-filter-picker="city" aria-haspopup="dialog" aria-controls="autopilot-filter-picker" aria-expanded="false" disabled><strong id="autopilot-city-trigger-label">请选择</strong></button></label>
+          <label class="autopilot-field"><span>行业</span><input id="autopilot-industry" type="hidden"><button class="autopilot-picker-trigger" id="autopilot-industry-trigger" type="button" data-boss-filter-picker="industry" aria-haspopup="dialog" aria-controls="autopilot-filter-picker" aria-expanded="false" disabled><strong id="autopilot-industry-trigger-label">请选择</strong></button></label>
+          <label class="autopilot-field"><span>职位类别</span><input id="autopilot-position" type="hidden"><button class="autopilot-picker-trigger" id="autopilot-position-trigger" type="button" data-boss-filter-picker="position" aria-haspopup="dialog" aria-controls="autopilot-filter-picker" aria-expanded="false" disabled><strong id="autopilot-position-trigger-label">请选择</strong></button></label>
+          <label class="autopilot-field"><span>求职类型</span><select id="autopilot-job-type" disabled><option value="">正在加载 BOSS 选项</option></select></label>
+          <label class="autopilot-field"><span>薪资</span><select id="autopilot-salary" disabled><option value="">正在加载 BOSS 选项</option></select></label>
+          <label class="autopilot-field"><span>经验</span><select id="autopilot-experience" disabled><option value="">正在加载 BOSS 选项</option></select></label>
+          <label class="autopilot-field"><span>学历</span><select id="autopilot-degree" disabled><option value="">正在加载 BOSS 选项</option></select></label>
+          <label class="autopilot-field"><span>公司规模</span><select id="autopilot-scale" disabled><option value="">正在加载 BOSS 选项</option></select></label>
+          <label class="autopilot-field"><span>融资阶段</span><select id="autopilot-stage" disabled><option value="">正在加载 BOSS 选项</option></select></label>
+          <label class="autopilot-field"><span>活跃时间</span><select id="autopilot-active-threshold"><option value="month">本月内</option><option value="week">本周内</option><option value="three_days">3 日内</option><option value="today">今日</option><option value="just_now">刚刚活跃</option><option value="any">不限</option></select></label>
+          <label class="autopilot-field autopilot-score-threshold-field full"><span class="autopilot-score-threshold-label">匹配度门槛 <output id="autopilot-score-threshold-value" for="autopilot-score-threshold">80</output></span><input id="autopilot-score-threshold" type="range" min="0" max="100" step="1" value="80" aria-describedby="autopilot-score-threshold-help"><small class="autopilot-field-help" id="autopilot-score-threshold-help">综合评分达到此分数的职位才会加入待投</small></label>
+        </div>
+        <div class="autopilot-filter-state"><span id="autopilot-filter-status" role="status" aria-live="polite">正在读取 BOSS 筛选项</span><button class="ghost-button" id="autopilot-filter-refresh" type="button">刷新</button></div>
+        <p class="autopilot-field-note" id="autopilot-prefill-note" hidden></p>
+      </article>
+
+      <article class="autopilot-card autopilot-exclude-card">
+        <h2 class="autopilot-settings-section-title">排除规则</h2>
+        <div class="autopilot-grid">
+          <label class="autopilot-field full"><span>排除关键词</span><span class="autopilot-keyword-editor"><span class="autopilot-keyword-tags" id="autopilot-exclude-keyword-tags"></span><input id="autopilot-exclude-keywords" type="text" placeholder="输入后按空格或回车"></span><small class="autopilot-field-help">空格或回车生成标签，可继续输入；点 × 删除。</small></label>
+          <div class="autopilot-exclude-switches">
+            <label class="autopilot-switch-row"><span>排除已投递</span><input id="autopilot-exclude-delivered" type="checkbox" role="switch" checked></label>
+            <label class="autopilot-switch-row"><span>排除已沟通</span><input id="autopilot-exclude-communicated" type="checkbox" role="switch" checked></label>
+          </div>
+        </div>
+      </article>
+
+      <span id="autopilot-filter-count" hidden>0</span>
+
+      <p class="autopilot-settings-section-label">投递准备</p>
+
+      <article class="autopilot-card autopilot-resume-card" id="autopilot-resume-card">
+        <div class="autopilot-resume-copy"><span>使用简历</span><strong id="autopilot-resume-title">正在读取当前简历</strong></div>
+        <span class="autopilot-resume-state" id="autopilot-resume-status">读取中</span>
+        <button class="autopilot-link-button" id="autopilot-resume-switch" type="button" data-resume-open>切换</button>
+      </article>
+
+      <article class="autopilot-card autopilot-scope-card">
+        <div class="autopilot-scope-grid">
+          <label>
+            <span class="autopilot-scope-copy"><img src="icons/ui-target.svg" alt=""><span><strong>本轮筛选数量</strong><small>筛到这个数量就停，只进入待投递，不会直接投递</small></span></span>
+            <span class="autopilot-scope-control"><input id="autopilot-target-count" type="number" min="1" max="40" value="10"><em>个</em></span>
+          </label>
+        </div>
+      </article>
+        </section>
+        <footer class="autopilot-settings-footer">
+          <article class="autopilot-compliance" id="autopilot-compliance-card">
+            <img src="icons/ui-target.svg" alt=""><p>只筛选入待投递 · 投递前再次确认 · 验证出现自动暂停</p>
+          </article>
+          <p class="autopilot-start-status" id="autopilot-start-status" role="status" aria-live="polite"></p>
+          <button class="primary-button autopilot-main-cta" id="autopilot-start" type="button" disabled>开始筛选</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog class="autopilot-delivery-dialog" id="autopilot-delivery-dialog" aria-labelledby="autopilot-delivery-title" aria-describedby="autopilot-delivery-confirm-copy">
+      <form method="dialog">
+        <header><div><h2 id="autopilot-delivery-title">确认投递 <span id="autopilot-delivery-count">0</span> 个职位</h2><p>请确认本次将执行的操作</p></div><button class="autopilot-dialog-close" id="autopilot-delivery-close" type="submit" value="cancel" aria-label="关闭">×</button></header>
+        <dl class="autopilot-delivery-summary">
+          <div><dt>当前简历</dt><dd id="autopilot-delivery-resume">未选择</dd></div>
+          <div><dt>投递动作</dt><dd id="autopilot-delivery-actions">建立沟通 + 发送打招呼语</dd></div>
+          <div><dt>简历图片</dt><dd id="autopilot-delivery-resume-image">不附带</dd></div>
+          <div><dt>预计耗时</dt><dd id="autopilot-delivery-estimate">约 1 分钟</dd></div>
+        </dl>
+        <section class="autopilot-delivery-jobs" aria-labelledby="autopilot-delivery-jobs-title"><div class="autopilot-delivery-greeting-head"><h3 id="autopilot-delivery-jobs-title">职位与最终打招呼语</h3><button class="ghost-button" id="autopilot-delivery-edit-greetings" type="button">编辑打招呼语</button></div><p class="autopilot-dialog-footnote" id="autopilot-delivery-greeting-help">返回编辑后，离开输入框会自动保存，请重新确认投递。</p><div id="autopilot-delivery-job-list"></div></section>
+        <p class="autopilot-delivery-notice" id="autopilot-delivery-confirm-copy" role="status" aria-live="polite">投递前会逐个打招呼并保留间隔。</p>
+        <div class="autopilot-dialog-actions"><button class="secondary-button" id="autopilot-delivery-cancel" type="submit" value="cancel">返回复核</button><button class="primary-button" id="autopilot-delivery-confirm" type="button">确认并开始投递</button></div>
+        <p class="autopilot-dialog-footnote">提交后可在列表中查看每个职位的实时状态</p>
+      </form>
+    </dialog>
+    <dialog class="autopilot-sheet-dialog" id="autopilot-log-dialog" aria-labelledby="autopilot-log-title"><div class="autopilot-sheet-panel"><header><h2 id="autopilot-log-title">运行日志</h2><button class="autopilot-dialog-close" id="autopilot-log-close" type="button" aria-label="关闭">×</button></header><div class="autopilot-sheet-body" id="autopilot-log-list"></div><footer><button class="secondary-button" id="autopilot-log-close-footer" type="button">关闭</button></footer></div></dialog>
+    <dialog class="autopilot-sheet-dialog" id="autopilot-end-dialog" aria-labelledby="autopilot-end-title"><div class="autopilot-sheet-panel"><header><h2 id="autopilot-end-title">结束任务</h2><button class="autopilot-dialog-close" id="autopilot-end-close" type="button" aria-label="关闭">×</button></header><div class="autopilot-sheet-body"><p class="autopilot-end-summary" id="autopilot-end-copy"></p><p class="autopilot-end-note" id="autopilot-end-note"></p></div><footer><button class="secondary-button" id="autopilot-end-cancel" type="button">取消</button><button class="primary-button" id="autopilot-end-confirm" type="button">确认结束</button></footer></div></dialog>
+    <dialog class="autopilot-sheet-dialog" id="autopilot-resume-image-dialog" aria-labelledby="autopilot-resume-image-title"><div class="autopilot-sheet-panel"><header><h2 id="autopilot-resume-image-title">图片版简历预览</h2><button class="autopilot-dialog-close" id="autopilot-resume-image-close" type="button" aria-label="关闭">×</button></header><div class="autopilot-sheet-body autopilot-resume-image-body"><p id="autopilot-resume-image-status" role="status"></p><img id="autopilot-resume-image-content" alt="" hidden></div></div></dialog>
+    <dialog class="autopilot-sheet-dialog autopilot-history-dialog" id="autopilot-history-dialog" aria-labelledby="autopilot-history-detail-title">
+      <div class="autopilot-sheet-panel">
+        <header><div><h2 id="autopilot-history-detail-title">历史任务</h2><p id="autopilot-history-detail-time"></p></div><button class="autopilot-dialog-close" id="autopilot-history-close" type="button" aria-label="关闭">×</button></header>
+        <div class="autopilot-sheet-body">
+          <dl class="autopilot-history-summary"><div><dt>简历</dt><dd id="autopilot-history-detail-resume"></dd></div><div><dt>条件</dt><dd id="autopilot-history-detail-condition"></dd></div><div><dt>统计</dt><dd id="autopilot-history-detail-stats"></dd></div></dl>
+          <h3>职位结果</h3>
+          <div class="autopilot-history-selection"><label><input id="autopilot-history-select-all" type="checkbox" />全选待投</label><span id="autopilot-history-selection-count" aria-live="polite"></span></div>
+          <div id="autopilot-history-job-list"></div>
+          <h3>运行日志</h3><div id="autopilot-history-log-list"></div>
+        </div>
+        <footer class="autopilot-history-footer">
+          <p id="autopilot-history-detail-status" role="status"></p>
+          <div class="autopilot-history-actions"><button class="secondary-button" id="autopilot-history-close-footer" type="button">关闭</button><button class="primary-button" id="autopilot-history-deliver" type="button" disabled>投递所选（0）</button></div>
+        </footer>
+      </div>
+    </dialog>
+    <dialog class="autopilot-filter-picker" id="autopilot-filter-picker" aria-labelledby="autopilot-filter-picker-title">
+      <div class="autopilot-filter-picker-panel">
+        <header class="autopilot-filter-picker-head"><div><span>BOSS 筛选项</span><h2 id="autopilot-filter-picker-title">请选择</h2></div><button class="icon-button small" id="autopilot-filter-picker-close" type="button" aria-label="关闭">×</button></header>
+        <label class="autopilot-filter-picker-search"><span>搜索</span><input id="autopilot-filter-picker-search" type="search" autocomplete="off" placeholder="搜索名称或分类路径"></label>
+        <div class="autopilot-filter-picker-body">
+          <nav class="autopilot-filter-picker-groups" id="autopilot-filter-picker-groups" aria-label="分类"></nav>
+          <section class="autopilot-filter-picker-sections" id="autopilot-filter-picker-sections"></section>
+          <section class="autopilot-filter-picker-results" id="autopilot-filter-picker-results" aria-live="polite" hidden></section>
+        </div>
+        <footer class="autopilot-filter-picker-footer"><span>当前：<strong id="autopilot-filter-picker-selected">未选择</strong></span><button class="ghost-button" id="autopilot-filter-picker-clear" type="button">清空选择</button></footer>
+      </div>
+    </dialog>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

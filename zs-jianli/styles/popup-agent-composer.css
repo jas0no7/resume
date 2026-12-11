@@ -1,0 +1,244 @@
+/* 面板底部：输入框只属于 Agent 对话；功能面板底部换成一条「交给 UpAgent」交接栏。
+   两者互斥，由 data-active-tab 决定，交接栏的具体可见性再由 shared/scene-handoff.ts 按现场收窄。 */
+.agent-footer {
+  display: grid;
+  gap: 7px;
+  padding-top: 14px;
+  background: var(--agent-footer-fade);
+}
+
+.panel-privacy-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--text-faint);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.panel-privacy-note svg {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+}
+
+.composer-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px;
+  align-items: end;
+  gap: 9px;
+  min-height: 54px;
+  padding: 7px 11px 7px 16px;
+  border: 1px solid var(--line-blue);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-input);
+}
+
+.agent-composer {
+  min-height: 38px;
+  max-height: 112px;
+  resize: none;
+  border: 0;
+  outline: none;
+  padding: 10px 4px 7px 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  line-height: 1.45;
+}
+
+.agent-composer::placeholder {
+  color: var(--text-faint);
+}
+
+/* 发送 / 停止钮与 upcv 网页端 UP Agent 的发送钮同一套外观：32px 实心蓝圆钮 + 16px 上箭头，无渐变无投影 */
+.composer-action {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  margin-bottom: 3px; /* 单行时（输入框 38px）让 32px 圆钮垂直居中；多行时贴着底部 */
+  transition: background-color 150ms ease;
+}
+
+.composer-action.is-send {
+  background: var(--brand-primary);
+  color: var(--text-on-brand);
+}
+
+.composer-action.is-send:hover {
+  background: var(--brand-primary-hover);
+}
+
+.composer-action.is-send:disabled {
+  background: var(--surface-raised);
+  opacity: 0.6;
+}
+
+#agent-action-icon,
+#agent-action-icon img {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+/* 箭头图标本身是白色填充，不要被 theme 里 ui-*.svg 的统一提亮改掉色相 */
+#agent-action-icon img {
+  filter: none;
+}
+
+.composer-action.is-stop {
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+}
+
+/* 交接栏：虚线胶囊，视觉权重明显低于主按钮——它是出口，不是这个面板的主要动作 */
+.scene-handoff {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px 0 7px;
+  border: 1px dashed var(--line-blue);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 650;
+  text-align: left;
+}
+
+.scene-handoff:hover {
+  border-color: var(--line-strong);
+  background: var(--brand-blue-tint);
+  color: var(--text-secondary);
+}
+
+.scene-handoff-mark {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--control-thumb);
+}
+
+.scene-handoff-mark img {
+  width: 15px;
+  height: 15px;
+  filter: none;
+}
+
+.scene-handoff-copy {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scene-handoff-caret {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.panel-shell[data-active-tab="agent-page"] .scene-handoff {
+  display: none;
+}
+
+.panel-shell:not([data-active-tab="agent-page"]) .composer-row {
+  display: none;
+}
+
+/* 输入框上方的快捷按钮行（任务 L 建、任务 M 改）：只剩动作按钮（简历列表 / 帮我填表单 / 重新读取），
+   带 16px 内联 SVG 图标与文字左右排列；小号方角虚线，是面板动作不是对话。
+   消息胶囊已移到对话区空态（样式见 popup-agent-chat.css）。 */
+.agent-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.panel-shell:not([data-active-tab="agent-page"]) .agent-quick-bar {
+  display: none;
+}
+
+.agent-quick-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 0 11px 0 9px;
+  border: 1px dashed var(--line-blue);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.agent-quick-action-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+.agent-quick-action-label {
+  white-space: nowrap;
+}
+
+.agent-quick-action:hover {
+  border-color: var(--line-strong);
+  background: var(--brand-blue-tint);
+  color: var(--text-secondary);
+}
+
+.agent-quick-action.is-primary {
+  border-style: solid;
+  border-color: var(--line-strong);
+  background: var(--brand-blue-soft);
+  color: var(--accent-soft);
+}
+
+.panel-shell[data-active-tab="agent-page"] .log-fab {
+  right: 18px;
+  bottom: 156px;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+}
+
+.panel-shell[data-active-tab="agent-page"] .log-drawer {
+  bottom: 220px;
+}
+
+/* 未登录时用整行登录入口替代输入框，草稿保留在原 textarea 中。 */
+.composer-row:has(#agent-action[data-auth-blocked]) {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.composer-row:has(#agent-action[data-auth-blocked]) .agent-composer {
+  display: none;
+}
+
+.composer-row:has(#agent-action[data-auth-blocked]) > .auth-gate-button {
+  width: 100%;
+  min-height: 54px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}

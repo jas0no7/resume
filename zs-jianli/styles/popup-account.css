@@ -1,0 +1,103 @@
+.account-bar {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto 34px;
+  align-items: center;
+  gap: 9px;
+  min-height: 56px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue);
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.account-copy {
+  min-width: 0;
+}
+
+.account-copy strong,
+.account-copy span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-copy strong {
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.account-copy span {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.credit-button,
+.settings-button {
+  min-height: 34px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.credit-button {
+  max-width: 90px;
+  overflow: hidden;
+  padding: 0 9px;
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-button {
+  width: 34px;
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+}
+
+/* Authentication empty states: one action inside the resume drawer. */
+[data-auth-blocked] { display: none !important; }
+.auth-gate-button {
+  min-height: 34px; padding: 8px 12px; border: 0; border-radius: var(--radius-inner);
+  background: var(--brand-primary); color: var(--text-on-brand);
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.auth-gate-button:disabled { opacity: .65; cursor: wait; }
+.auth-gate-button:hover { background: var(--brand-primary-hover); }
+.resume-login-empty, .history-login-empty { display: none; }
+.panel-shell[data-auth-state="unauthenticated"] .resume-login-empty,
+.panel-shell[data-auth-state="unauthenticated"] .history-login-empty {
+  display: flex; flex-direction: column; gap: 18px; padding: 28px 16px; text-align: center;
+}
+.resume-login-empty p, .history-login-empty p { color: var(--text-muted); font-size: 12px; }
+.panel-shell:not([data-auth-state="authenticated"]) #resume-list,
+.panel-shell:not([data-auth-state="authenticated"]) #session-list,
+.panel-shell[data-auth-state="unauthenticated"] #resume-empty,
+.panel-shell[data-auth-state="unauthenticated"] #resume-refresh,
+.panel-shell[data-auth-state="unauthenticated"] #resume-sync-status,
+.panel-shell:not([data-auth-state="authenticated"]) #resume-drawer .drawer-actions-row,
+.panel-shell[data-auth-state="unauthenticated"].resume-drawer-open #header-credit-copy { display: none; }
+#account-login-error { color: var(--warning); font-size: 12px; padding: 8px 0; }
+.composer-row .auth-gate-button { flex-shrink: 0; }

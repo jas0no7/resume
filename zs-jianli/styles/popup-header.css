@@ -1,0 +1,379 @@
+/* 面板头部 = 品牌字标 + 当前场景标题 + 页面识别状态 + 右侧动作。
+   头部用负外边距做通栏，以便下边框横跨整个面板宽度，同时保留 .panel-shell 的 16px 内容边距。 */
+.panel-header {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 -16px 10px;
+  padding: 13px 16px 11px;
+  border-bottom: 1px solid var(--line-hair);
+}
+
+/* 嵌入悬浮宿主时头部即窗口标题栏：按住可拖动改变面板位置（.is-draggable 由 host-bridge 挂上，
+   独立面板里不挂，免得出现一个拖不动的 grab 光标）。头部里的按钮各有各的动作，光标要还原成 pointer。 */
+.panel-header.is-draggable {
+  cursor: grab;
+  user-select: none;
+}
+
+.panel-header.is-draggable.is-dragging {
+  cursor: grabbing;
+}
+
+.panel-header.is-draggable button,
+.panel-header.is-draggable a {
+  cursor: pointer;
+}
+
+.brand {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 9px;
+  justify-content: flex-start;
+}
+
+.brand-logo-image {
+  height: 16px;
+  width: auto;
+  flex: 0 0 auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* 状态指示行：头部只放品牌与全局动作，"我认出了什么页面 / 正在跑什么任务"下沉到内容区第一行，
+   与沟通面板的 ca-status-strip 同一语言。任务优先于页面识别——任务是有时限的、需要用户知情的状态。 */
+.panel-status-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.panel-status-row:empty,
+.panel-status-row > *[hidden] {
+  display: none;
+}
+
+.panel-scene-chip {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.panel-scene-chip[hidden] {
+  display: none;
+}
+
+/* 任务优先于页面识别，和悬浮球同一套优先级：任务是有时限、需要用户知情的状态，
+   页面识别只是"我知道你在哪"。两者同时出现会把这一行挤爆。 */
+.panel-status-row[data-task-status="running"] .panel-scene-chip,
+.panel-status-row[data-task-status="paused"] .panel-scene-chip,
+.panel-status-row[data-task-status="completed"] .panel-scene-chip,
+.panel-status-row[data-task-status="failed"] .panel-scene-chip {
+  display: none;
+}
+
+.panel-scene-chip > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel-scene-dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.panel-status-row[data-scene-kind="neutral"] .panel-scene-dot,
+.panel-status-row[data-scene-kind="upagent"] .panel-scene-dot {
+  background: var(--text-muted);
+}
+
+.panel-status-row[data-scene-kind="warning"] .panel-scene-dot {
+  background: var(--warning);
+}
+
+.panel-status-row[data-scene-kind="error"] .panel-scene-dot {
+  background: var(--danger);
+}
+
+/* 任务指示条：任务在后台继续跑，用户切到别的页面也要能看见并跳回去 */
+.panel-task-chip {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px 7px 9px;
+  border: 1px solid var(--line-blue);
+  border-radius: var(--radius-pill);
+  background: var(--brand-blue-tint);
+  text-align: left;
+}
+
+.panel-task-chip:hover {
+  border-color: var(--line-strong);
+  background: var(--brand-blue-soft);
+}
+
+/* 终态常驻到任务归档为止，配色要一眼说清结果，而不是继续维持"进行中"的蓝。 */
+.panel-status-row[data-task-status="completed"] .panel-task-chip {
+  border-color: var(--success-line);
+  background: var(--success-soft);
+}
+
+.panel-status-row[data-task-status="completed"] .panel-task-chip:hover {
+  border-color: var(--success);
+}
+
+.panel-status-row[data-task-status="failed"] .panel-task-chip {
+  border-color: var(--danger-line);
+  background: var(--danger-soft);
+}
+
+.panel-status-row[data-task-status="failed"] .panel-task-chip:hover {
+  border-color: var(--danger);
+}
+
+.panel-task-spin {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border: 2px solid var(--line-blue);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: panel-task-spin 0.9s linear infinite;
+}
+
+/* 暂停的任务不转圈：它在等用户处理，不该表现得像还在自己跑 */
+.panel-status-row[data-task-status="paused"] .panel-task-spin {
+  border-color: var(--warning-line);
+  border-top-color: var(--warning);
+  animation: none;
+}
+
+/* 终态同样不转圈，并且收成一枚整环——缺口的环读起来还是"进行中的某个阶段"。 */
+.panel-status-row[data-task-status="completed"] .panel-task-spin {
+  border-color: var(--success);
+  animation: none;
+}
+
+.panel-status-row[data-task-status="failed"] .panel-task-spin {
+  border-color: var(--danger);
+  animation: none;
+}
+
+@keyframes panel-task-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-task-spin { animation-duration: 2.4s; }
+}
+
+.panel-task-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.panel-task-copy strong {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel-task-copy small {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel-task-go {
+  flex: 0 0 auto;
+  color: var(--accent-soft);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: inline-flex;
+  min-width: 0;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+}
+
+/* 积分胶囊同时是账户入口：积分是账户资产，点开去主站账户页 */
+.header-credit-pill {
+  display: inline-flex;
+  min-height: 24px;
+  max-width: 68px;
+  flex: 0 0 auto;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 9px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--brand-blue-soft);
+  color: var(--accent-soft);
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-credit-pill:hover {
+  background: var(--line-strong);
+  color: var(--text-primary);
+}
+
+.header-round-button {
+  display: inline-flex;
+  position: relative;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--line-blue);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.header-round-button:hover {
+  border-color: var(--line-strong);
+  color: var(--text-primary);
+}
+
+/* 刷新是静默卡死时的唯一逃生口，保留但降到最低视觉权重 */
+.header-refresh-button {
+  border-color: transparent;
+  color: var(--text-faint);
+}
+
+.header-collapse-button {
+  font-size: 11px;
+}
+
+.header-refresh-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 历史对话 / 新建对话只属于 Agent 对话视图；积分反过来只在功能面板出现（对话视图头部要给两个按钮让位） */
+.header-agent-only {
+  display: none;
+}
+
+.panel-shell[data-active-tab="agent-page"] .header-agent-only {
+  display: inline-flex;
+}
+
+.panel-error-banner {
+  position: absolute;
+  z-index: 100;
+  top: calc(100% + 8px);
+  right: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--danger-line);
+  border-radius: var(--radius-inner);
+  background: var(--danger-soft);
+  color: var(--danger);
+  box-shadow: var(--shadow-card-strong);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.panel-error-banner[hidden] {
+  display: none;
+}
+
+.panel-error-banner span {
+  min-width: 0;
+  flex: 1;
+}
+
+.panel-error-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.panel-error-actions button {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+/* 安全边界提示行：设计稿把它放在消息流顶部居中，做成一条克制的说明而不是两枚标签 */
+.agent-page-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.agent-page-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+@media (max-width: 360px) {
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-logo-image {
+    height: 14px;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .header-credit-pill {
+    max-width: 58px;
+    padding: 0 7px;
+    font-size: 10px;
+  }
+
+  .header-round-button {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+}
+
+
+.header-credit-pill.is-login { max-width: none; min-height: 30px; background: var(--brand-primary); color: var(--text-on-brand); font-size: 12px; }

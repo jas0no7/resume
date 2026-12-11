@@ -1,0 +1,586 @@
+/* BOSS 沟通辅助 · 对齐 conversation-side-panel-v4 原型（仅本场景作用域） */
+.boss-conversation-root {
+  --ca-brand: var(--brand-blue);
+  --ca-brand-strong: var(--accent-soft);
+  --ca-brand-tint: var(--brand-blue-soft);
+  --ca-card: var(--surface);
+  --ca-fill: var(--surface-inset);
+  --ca-ink: var(--text-primary);
+  --ca-ink-2: var(--text-secondary);
+  --ca-ink-3: var(--text-muted);
+  --ca-line: var(--line-soft);
+  --ca-green: var(--success);
+  --ca-green-bg: var(--success-soft);
+  --ca-amber: var(--warning);
+  --ca-amber-bg: var(--warning-soft);
+  --ca-red: var(--danger);
+  --ca-r-card: 16px;
+  --ca-r-ctl: 12px;
+  --ca-r-sm: 10px;
+  --ca-shadow-card: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  color: var(--ca-ink);
+}
+
+[data-current-scene="messages"] #tool-context-card {
+  display: none;
+}
+
+.boss-conversation-root .ca-status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 6px 2px;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+.boss-conversation-root .ca-status-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ca-ink-2);
+}
+
+.boss-conversation-root .ca-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ca-green);
+  flex-shrink: 0;
+}
+
+.boss-conversation-root .ca-panel-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.boss-conversation-root .ca-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.boss-conversation-root .ca-section-label {
+  margin: 2px 4px -6px;
+  color: var(--ca-ink-3);
+  font-size: 12px;
+}
+
+.boss-conversation-root .ca-card {
+  border: 1px solid var(--ca-line);
+  border-radius: var(--ca-r-card);
+  background: var(--ca-card);
+  box-shadow: var(--ca-shadow-card);
+  padding: 16px;
+}
+
+.boss-conversation-root .ca-card-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.boss-conversation-root .ca-card-title-sm {
+  font-size: 14px;
+}
+
+.boss-conversation-root .ca-card-desc {
+  margin-top: 6px;
+  color: var(--ca-ink-2);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.boss-conversation-root .ca-card-desc-sm {
+  font-size: 12.5px;
+}
+
+.boss-conversation-root .ca-hint-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: 13px;
+  background: var(--ca-brand-tint);
+  color: var(--ca-brand);
+}
+
+.boss-conversation-root .ca-hint-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.boss-conversation-root .ca-btn {
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--ca-r-ctl);
+  font-size: 14px;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.05s ease;
+}
+
+.boss-conversation-root .ca-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.boss-conversation-root .ca-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.boss-conversation-root .ca-btn-block {
+  display: block;
+  width: 100%;
+}
+
+.boss-conversation-root .ca-btn-primary {
+  background: var(--brand-gradient);
+  color: var(--text-on-brand);
+  font-weight: 600;
+  box-shadow: var(--shadow-button);
+}
+
+.boss-conversation-root .ca-btn-primary:hover:not(:disabled) {
+  background: var(--brand-primary);
+}
+
+.boss-conversation-root .ca-btn-ghost {
+  border-color: var(--ca-line);
+  background: var(--surface-raised);
+  color: var(--ca-ink-2);
+}
+
+.boss-conversation-root .ca-btn-ghost:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  color: var(--ca-brand);
+}
+
+.boss-conversation-root .ca-job-card .ca-btn {
+  margin-top: 14px;
+}
+
+.boss-conversation-root [data-ca-screen="guide"] .ca-btn {
+  margin-top: 12px;
+}
+
+.boss-conversation-root .ca-job-top {
+  display: flex;
+  gap: 12px;
+}
+
+.boss-conversation-root .ca-job-logo {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--brand-gradient);
+  color: var(--text-on-brand);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.boss-conversation-root .ca-job-head {
+  flex: 1;
+  min-width: 0;
+}
+
+.boss-conversation-root .ca-job-salary {
+  flex-shrink: 0;
+  color: var(--warning);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.boss-conversation-root .ca-job-sub {
+  margin-top: 3px;
+  color: var(--ca-ink-2);
+  font-size: 12.5px;
+}
+
+.boss-conversation-root .ca-loading {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: var(--ca-brand);
+  font-size: 12.5px;
+}
+
+.boss-conversation-root .ca-loading.is-show {
+  display: flex;
+}
+
+.boss-conversation-root .ca-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line-blue);
+  border-top-color: var(--ca-brand);
+  border-radius: 50%;
+  animation: ca-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes ca-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.boss-conversation-root .ca-insight-result {
+  display: none;
+  margin-top: 12px;
+  padding: 11px 12px;
+  border-radius: var(--ca-r-sm);
+  background: var(--ca-green-bg);
+  color: var(--success);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.boss-conversation-root .ca-insight-result.is-show {
+  display: block;
+}
+
+.boss-conversation-root .ca-insight-result.is-error {
+  background: var(--danger-soft);
+  color: var(--ca-red);
+}
+
+.boss-conversation-root .ca-reply-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.boss-conversation-root .ca-reply-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.boss-conversation-root .ca-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--surface-raised);
+  color: var(--ca-ink-3);
+}
+
+.boss-conversation-root .ca-status-chip.is-auto {
+  background: var(--ca-amber-bg);
+  color: var(--ca-amber);
+}
+
+.boss-conversation-root .ca-ctx-rows {
+  margin-top: 12px;
+  border: 1px solid var(--ca-line);
+  border-radius: var(--ca-r-ctl);
+  overflow: hidden;
+}
+
+.boss-conversation-root .ca-ctx-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ca-line);
+  background: var(--ca-fill);
+  font-size: 12.5px;
+}
+
+.boss-conversation-root .ca-ctx-row:last-child {
+  border-bottom: 0;
+}
+
+.boss-conversation-root .ca-ctx-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--ca-ink-3);
+}
+
+.boss-conversation-root .ca-ctx-icon svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.boss-conversation-root .ca-ctx-label {
+  flex-shrink: 0;
+  width: 72px;
+  color: var(--ca-ink-3);
+}
+
+.boss-conversation-root .ca-ctx-value {
+  color: var(--ca-ink);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.boss-conversation-root .ca-basis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.boss-conversation-root .ca-basis-label {
+  color: var(--ca-ink-3);
+  font-size: 11.5px;
+  margin-right: 2px;
+}
+
+.boss-conversation-root .ca-basis > span:not(.ca-basis-label) {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ca-brand-tint);
+  color: var(--ca-brand-strong);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.boss-conversation-root .ca-warning,
+.boss-conversation-root .ca-error {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.boss-conversation-root .ca-warning {
+  color: var(--ca-amber);
+}
+
+.boss-conversation-root .ca-error {
+  color: var(--ca-red);
+}
+
+.boss-conversation-root #ca-generate-button {
+  margin-top: 14px;
+}
+
+.boss-conversation-root #ca-retry-button {
+  margin-top: 8px;
+}
+
+.boss-conversation-root .ca-draft-box {
+  display: none;
+  margin-top: 14px;
+}
+
+.boss-conversation-root .ca-draft-box.is-show {
+  display: block;
+}
+
+.boss-conversation-root .ca-draft-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--ca-ink-3);
+  font-size: 11.5px;
+}
+
+.boss-conversation-root .ca-draft-box textarea {
+  width: 100%;
+  min-height: 118px;
+  padding: 11px 12px;
+  border: 1px solid var(--ca-line);
+  border-radius: var(--ca-r-ctl);
+  resize: vertical;
+  background: var(--ca-fill);
+  color: var(--ca-ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.65;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.boss-conversation-root .ca-draft-box textarea:focus {
+  outline: none;
+  border-color: var(--line-strong);
+  background: var(--surface-raised);
+  box-shadow: 0 0 0 3px var(--line-strong);
+}
+
+.boss-conversation-root .ca-draft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.boss-conversation-root .ca-light-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--ca-r-sm);
+  background: var(--ca-fill);
+  color: var(--ca-ink-2);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.boss-conversation-root .ca-light-btn:hover:not(:disabled) {
+  background: var(--surface-raised);
+  color: var(--ca-brand);
+}
+
+.boss-conversation-root .ca-light-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.boss-conversation-root .ca-light-btn-fill {
+  background: var(--ca-brand-tint);
+  color: var(--ca-brand-strong);
+  font-weight: 600;
+}
+
+.boss-conversation-root .ca-light-btn-fill:hover:not(:disabled) {
+  background: var(--line-strong);
+}
+
+.boss-conversation-root .ca-feedback {
+  min-height: 17px;
+  margin-top: 8px;
+  color: var(--ca-green);
+  font-size: 11.5px;
+}
+
+.boss-conversation-root .ca-auto-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ca-line);
+}
+
+.boss-conversation-root .ca-auto-title {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.boss-conversation-root .ca-auto-sub {
+  margin-top: 2px;
+  color: var(--ca-ink-3);
+  font-size: 11.5px;
+}
+
+.boss-conversation-root .ca-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 42px;
+  height: 24px;
+}
+
+.boss-conversation-root .ca-switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+  margin: 0;
+}
+
+.boss-conversation-root .ca-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--line-blue);
+  transition: background 0.18s ease;
+}
+
+.boss-conversation-root .ca-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--control-thumb);
+  box-shadow: var(--shadow-input);
+  transition: transform 0.18s ease;
+}
+
+.boss-conversation-root .ca-switch input:checked + .ca-switch-track {
+  background: var(--brand-primary);
+}
+
+.boss-conversation-root .ca-switch input:checked + .ca-switch-track::after {
+  transform: translateX(18px);
+}
+
+.boss-conversation-root .ca-auto-intro {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px dashed var(--line-blue);
+  border-radius: var(--ca-r-ctl);
+  background: var(--ca-brand-tint);
+}
+
+.boss-conversation-root .ca-auto-intro.is-hidden {
+  display: none;
+}
+
+.boss-conversation-root .ca-auto-intro-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--ca-brand);
+  margin-top: 1px;
+}
+
+.boss-conversation-root .ca-auto-intro-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.boss-conversation-root .ca-auto-intro strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ca-brand-strong);
+}
+
+.boss-conversation-root .ca-auto-intro p {
+  margin: 3px 0 0;
+  color: var(--ca-ink-2);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.boss-conversation-root [hidden] {
+  display: none !important;
+}

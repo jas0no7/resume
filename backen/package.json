@@ -1,0 +1,21 @@
+{
+  "name": "up-job-local-backend",
+  "version": "2.1.0",
+  "private": true,
+  "description": "UP 求职助手（zs-jianli）本地后端：简历、求职记录、AI 评分/打招呼/回复/洞察/表单填值，接入 DeepSeek",
+  "main": "server.js",
+  "engines": { "node": ">=22.9.0" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "start:bg": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/service.ps1 start",
+    "stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/service.ps1 stop",
+    "restart": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/service.ps1 restart",
+    "status": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/service.ps1 status",
+    "logs": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/service.ps1 logs",
+    "tail": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/service.ps1 tail",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "prepare:extension": "node scripts/prepare-extension.cjs",
+    "test": "node --test",
+    "smoke": "node --env-file-if-exists=.env scripts/smoke-live.mjs"
+  }
+}

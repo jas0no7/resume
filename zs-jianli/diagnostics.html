@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UP 求职助手诊断</title>
+    <link rel="stylesheet" href="styles/popup-theme.css" />
+    <link rel="stylesheet" href="styles/diagnostics.css" />
+  </head>
+  <body>
+    <main>
+      <h1>UP 求职助手诊断</h1>
+      <p id="diagnostics-release"></p>
+      <section aria-labelledby="site-access-title">
+        <h2 id="site-access-title">BOSS 直聘站点访问</h2>
+        <button type="button" id="allow-boss-site-access">允许访问 BOSS 直聘</button>
+        <p id="boss-site-access-status" role="status"></p>
+      </section>
+      <section aria-labelledby="send-title">
+        <h2 id="send-title">发送记录</h2>
+        <p>导出已有发送阶段和脱敏页面快照。后台重新加载后，内存中的发送记录会清空。</p>
+        <button type="button" id="record-boss-send-diagnostic">导出 BOSS 发送诊断</button>
+      </section>
+      <section aria-labelledby="contacts-title">
+        <h2 id="contacts-title">联系人读取</h2>
+        <p>只读验证 1 个和最多 20 个联系人的读取结果，不发送消息、不投递职位。报告仅包含数量和结果码。</p>
+        <button type="button" id="record-boss-contact-diagnostic">验证联系人读取并导出</button>
+      </section>
+      <p id="diagnostics-status" role="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="send-diagnostic-page.js"></script>
+  </body>
+</html>

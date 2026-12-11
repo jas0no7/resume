@@ -1,0 +1,184 @@
+/* 插件图标浮窗：非工作页时点击图标弹出。
+   这个文件只负责浮窗自身的布局与容器——简历卡片、任务指示条、积分胶囊、主按钮
+   全部复用面板的类名（.resume-card / .panel-task-chip / .header-credit-pill / .primary-button），
+   圆角与色值走同一套 token，不在这里重画。
+
+   popup-theme.css 的 body 规则是按"面板 iframe 铺满宿主"写的（width:100vw / min-width:320px /
+   min-height:100vh / overflow:hidden），套在浏览器弹窗上会打架：100vh 在弹窗里是自循环量，
+   overflow:hidden 会把超出高度的内容直接裁掉且无法滚动，min-width 会挡住更窄的宽度。逐条覆盖。 */
+/* ⚠️ 弹窗窗口本身圆不了。试过 html/body 透明 + 内层画圆角的常规做法：Chrome 不对
+   action popup 做透明合成，缺口处直接露出它自己的白色底板，四角变成白色三角。
+   所以底色画回 html/body，窗口是直角的，别再往这个方向试。
+   （部分平台/版本的 Chrome 会自己给弹窗加圆角，那是浏览器行为，页面这边控制不了。）
+
+   popup-theme.css 的 body 规则是按"面板 iframe 铺满宿主"写的（width:100vw / min-width:320px /
+   min-height:100vh / overflow:hidden），套在弹窗上会打架，逐条覆盖。 */
+html.popover-root {
+  min-width: 0;
+  min-height: 0;
+  background: var(--ink-base);
+}
+
+.popover-body {
+  width: 300px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--panel-bg);
+  color: var(--text-primary);
+}
+
+.popover {
+  display: grid;
+  gap: 9px;
+  padding: 12px;
+}
+
+.popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.popover-brand {
+  height: 15px;
+  width: auto;
+}
+
+.header-credit-pill[hidden] { display: none; }
+
+/* 三个站点入口一行排开，卡片规格对齐面板里的 .social-quick-entry：同样的边框、底色、圆角。 */
+.popover-sites {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+/* 站点名同样限一行：三列各只有约 90px，换行会把整排卡片顶高一档。 */
+.popover-site-name {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.popover-site {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 9px 2px 7px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.popover-site:hover { border-color: var(--line-strong); }
+
+.popover-site-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 22%;
+  /* 智联是深蓝底方块，直接压在深色面板上边界会消失，补一层极淡内描边把轮廓找回来 */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.popover-site-name {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* 登录态：只有实测过被动信号的平台才显示。unknown 时整个点不渲染，
+   不用灰点占位——一个说不清含义的灰点比留白更让人困惑。 */
+.popover-site-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.popover-site-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.popover-site-state[data-state="signed-in"] { color: var(--success, #35C79A); }
+
+.popover-status-row { margin-bottom: 0; }
+.popover-status-row[hidden] { display: none; }
+
+.popover-resumes[hidden] { display: none; }
+
+.popover-section-title {
+  margin: 0 0 6px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 简历卡片直接用面板的 .resume-card，只把尺寸收紧。
+   浮窗里不滚动——5 张卡片必须一次全部看见，所以标题限一行省略号：
+   两行标题会把总高顶到弹窗 600px 的上限之外，进而把底部主按钮挤到看不见的地方。 */
+.popover-resumes .resume-list { gap: 5px; }
+
+.popover-resumes .resume-card {
+  gap: 3px;
+  padding: 8px 10px;
+}
+
+.popover-resumes .resume-card strong {
+  overflow: hidden;
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.popover-resumes .resume-card span { font-size: 10.5px; }
+
+.popover-empty { margin: 0; padding: 2px 2px 0; color: var(--text-muted); font-size: 11.5px; }
+
+.popover-all-resumes {
+  width: 100%;
+  min-height: 26px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--accent-soft);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.popover-all-resumes[hidden] { display: none; }
+.popover-all-resumes:hover { background: var(--brand-blue-tint); }
+
+.popover-signin-copy {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.popover-signin-copy[hidden] { display: none; }
+
+.popover-main {
+  width: 100%;
+  cursor: pointer;
+}
+
+/* 未收录站点的通用网申兜底入口：按钮规格随 .secondary-button，仅在脚本判定命中时显示。 */
+.popover-generic-apply {
+  width: 100%;
+  cursor: pointer;
+}
+.popover-generic-apply[hidden] { display: none; }

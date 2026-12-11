@@ -1,0 +1,413 @@
+.autopilot-idle-history {
+  display: grid;
+  gap: 10px;
+}
+
+.autopilot-section-head {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.autopilot-section-head h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.autopilot-section-head button {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.autopilot-first-guide {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.autopilot-first-guide-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.autopilot-first-guide-steps {
+  display: flex;
+  gap: 10px;
+}
+
+.autopilot-first-guide-step {
+  flex: 1;
+  padding: 14px 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-inset);
+  text-align: center;
+}
+
+/* 三个图标统一为同一套描边风格、同一笔画粗细，用 currentColor 取主题色：
+   原来一个是白底卡片插画、一个是实心色块、一个是双色块，三种画法凑在一排；
+   而且都硬编码了浅色主题的 #2E5BFF，在深色面板上过饱和。 */
+.autopilot-guide-illu {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 8px;
+  color: var(--brand-blue);
+}
+
+.autopilot-guide-name {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.autopilot-guide-desc {
+  margin: 3px 0 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.autopilot-history-list {
+  display: grid;
+  gap: 8px;
+}
+
+.autopilot-history-status {
+  border-radius: 8px;
+  background: var(--brand-blue-soft);
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.45;
+  padding: 8px 10px;
+}
+
+.autopilot-history-status.is-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.autopilot-history-card {
+  display: grid;
+  width: 100%;
+  gap: 7px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  padding: 12px;
+  text-align: left;
+}
+
+.autopilot-history-card > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.autopilot-history-card strong {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.autopilot-history-card time,
+.autopilot-history-card small {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.autopilot-sheet-dialog {
+  position: fixed;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: min(90vh, 880px);
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--ink-raised);
+  box-shadow: var(--shadow-card-strong);
+  margin: 0;
+  padding: 0;
+}
+
+.autopilot-sheet-dialog::backdrop {
+  background: var(--overlay-backdrop);
+}
+
+.autopilot-sheet-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: min(90vh, 880px);
+}
+
+.autopilot-sheet-panel > header,
+.autopilot-sheet-panel > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--line-hair);
+  padding: 13px 16px;
+}
+
+.autopilot-sheet-panel > footer {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line-hair);
+  border-bottom: 0;
+}
+
+.autopilot-sheet-panel > footer .primary-button,
+.autopilot-sheet-panel > footer .secondary-button,
+.autopilot-sheet-panel > footer .autopilot-danger-button {
+  min-height: 40px;
+  padding: 0 14px;
+}
+
+.autopilot-sheet-panel > footer .primary-button {
+  flex: 1.2;
+}
+
+.autopilot-sheet-panel > footer .secondary-button {
+  flex: 1;
+}
+
+.autopilot-end-summary {
+  margin: 0;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: var(--brand-blue-tint);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.autopilot-end-note {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.autopilot-sheet-panel h2,
+.autopilot-sheet-panel h3,
+.autopilot-sheet-panel p {
+  margin: 0;
+}
+
+.autopilot-sheet-panel h2 {
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+.autopilot-sheet-panel header p {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.autopilot-sheet-body {
+  display: grid;
+  gap: 12px;
+  overflow: auto;
+  padding: 14px 16px 20px;
+}
+
+.autopilot-sheet-empty {
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: center;
+  padding: 20px 8px;
+}
+
+.autopilot-product-log {
+  display: grid;
+  gap: 5px;
+  border-left: 3px solid var(--pending);
+  padding: 5px 0 5px 10px;
+}
+
+.autopilot-product-log.is-warning {
+  border-left-color: var(--warning);
+}
+
+.autopilot-product-log.is-error {
+  border-left-color: var(--danger);
+}
+
+.autopilot-product-log div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.autopilot-product-log p {
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.autopilot-history-summary {
+  display: grid;
+  gap: 8px;
+}
+
+.autopilot-history-summary div {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 11px;
+}
+
+.autopilot-history-summary dt {
+  color: var(--text-muted);
+}
+
+.autopilot-history-summary dd {
+  color: var(--text-secondary);
+}
+
+#autopilot-history-job-list,
+#autopilot-history-log-list {
+  display: grid;
+  gap: 9px;
+}
+
+.autopilot-history-job {
+  display: grid;
+  gap: 5px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.autopilot-history-job.is-selected {
+  border-color: var(--line-strong);
+  background: var(--brand-blue-tint);
+}
+
+.autopilot-history-job-head,
+.autopilot-history-selection,
+.autopilot-history-selection label,
+.autopilot-history-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.autopilot-history-selection {
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.autopilot-history-job-select,
+.autopilot-history-selection label {
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.autopilot-history-dialog input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: var(--brand-blue);
+}
+
+.autopilot-sheet-panel > .autopilot-history-footer {
+  display: grid;
+  justify-content: stretch;
+}
+
+#autopilot-history-detail-status {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+#autopilot-history-detail-status.is-error {
+  color: var(--danger);
+}
+
+.autopilot-history-actions > button {
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.autopilot-history-actions > .primary-button {
+  background: var(--brand-primary);
+}
+
+.autopilot-history-actions > .primary-button:hover:not(:disabled) {
+  background: var(--brand-primary-hover);
+}
+
+.autopilot-history-job button {
+  width: max-content;
+  max-width: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: var(--brand-blue);
+  font-size: 12px;
+  font-weight: 760;
+  padding: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.autopilot-history-job span,
+.autopilot-history-job p,
+.autopilot-history-job em {
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.autopilot-history-job em {
+  color: var(--danger);
+  font-style: normal;
+}
+
+.autopilot-resume-image-body {
+  min-height: 220px;
+  place-items: center;
+  background: var(--surface-inset);
+}
+
+#autopilot-resume-image-content {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-soft);
+  /* 简历导出图是“纸面”内容而非界面容器：若服务端返回带透明通道的 PNG，
+     深色底会让简历正文的深色文字不可读，这里保留不透明白底做纸张衬底。 */
+  background: #fff;
+}
+
+#autopilot-resume-image-status {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+#autopilot-resume-image-status.is-error {
+  color: var(--danger);
+}
